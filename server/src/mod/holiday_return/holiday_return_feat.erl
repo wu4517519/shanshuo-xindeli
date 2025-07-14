@@ -1,0 +1,151 @@
+%%----------------------------------------------------
+%% 回归任务
+%%
+%% @author liufenglin 240039421@qq.com
+%%----------------------------------------------------
+-module(holiday_return_feat).
+-export([
+    init/0
+    ,login/1
+    ,info/1
+    ,zero_flush/1
+    ,finish/2
+    ,push_quest_info/1
+]).
+-include("common.hrl").
+-include("role.hrl").
+-include("gain.hrl").
+-include("log.hrl").
+-include("trigger.hrl").
+-include("quest.hrl").
+-include("holiday_return.hrl").
+
+%% @doc 初始化
+-spec init() -> #m_holiday_return_feat{}.
+init() -> #m_holiday_return_feat{}.
+
+%% @doc 登录处理 (判断活动开启，清除旧数据, 匹配新数据)
+-spec login(#role{}) -> {ok, #role{}}.
+login(Role) ->
+    NewRole = do_ref_quest(Role),
+    {ok, NewRole}.
+
+%% @doc 0点处理 (判断任务重置,重新计算任务结算时间)
+-spec zero_flush(#role{}) -> {ok, #role{}}.
+zero_flush(Role) ->
+    NewRole = #role{m_holiday_return_feat = #m_holiday_return_feat{period = Period, quest_list = QuestList}}= do_ref_quest(Role),
+    CliList = [to_cli(I) || I = #quest{} <- QuestList],
+    sys_conn:pack_send(25910, {CliList, Period}),
+    {ok, NewRole}.
+
+%% @doc 请求任务进度
+-spec info(#role{}) -> {ok, #role{}} | ok.
+info(Role = #role{name = Name, id = Id, m_holiday_return_feat = #m_holiday_return_feat{period = Period, quest_list = QuestList}, m_holiday_return = #m_holiday_return{end_time = EndTime}}) ->
+    case holiday_return:check_open(Role) of
+        {ok, Period} ->
+            CliList = [to_cli(I) || I = #quest{} <- QuestList],
+            sys_conn:pack_send(25910, {CliList, EndTime, Period}),
+            ok;
+        {ok, NPeriod} ->
+            ?ERR("[~ts]玩家id:~w 元宵冒险活动流程有误，执行重载任务进度", [Name, Id]),
+            NewRole = #role{m_holiday_return_feat = #m_holiday_return_feat{quest_list = NewQuestList}} = do_ref_quest(Role),
+            CliList = [to_cli(I) || I = #quest{} <- NewQuestList],
+            {ok, NewRole, CliList, EndTime, NPeriod};
+        _ ->
+            ok
+    end.
+
+to_cli(#quest{id = Id, finish = Finish, progress = [#quest_progress{target_val = TarVal, value = Val}]}) ->
+    {Id, Finish, TarVal, Val};
+to_cli(#quest{id = Id, finish = Finish, progress = []}) ->
+    {Id, Finish, 1, 1}.
+
+%% @doc 任务领取
+-spec finish(#role{}, pos_integer()) -> {ok, #role{}} | {false, binary()}.
+finish(Role = #role{m_holiday_return_feat = #m_holiday_return_feat{period = Period, quest_list = QuestList}}, Id) ->
+    case holiday_return:check_open(Role) of
+        {ok, Period} ->
+            case lists:keyfind(Id, #quest.id, QuestList) of
+                Q = #quest{finish = ?true} ->
+                    #holiday_return_feat_data{award = Award} = holiday_return_data:get_quest(Id),
+                    Gain = format:val_to_gain(Award, holiday_return_feat),
+                    case role_gain:do_notice(Role, Gain) of
+                        {ok, NRole = #role{m_holiday_return_feat = MLanterm = #m_holiday_return_feat{quest_list = NQuestList}}} ->
+                            log:log_gain(Gain, Role, NRole, ?T("回归活动_回归任务"), util:fbin("任务领取领取,周期:~w 奖励id:~w", [Period, Id])),
+                            NewQuestList = lists:keystore(Id, #quest.id, NQuestList, Q#quest{finish = 2}),
+                            NewRole = NRole#role{m_holiday_return_feat = MLanterm#m_holiday_return_feat{quest_list = NewQuestList}},
+                            {ok, NewRole};
+                        {false, #gain{msg = Msg}} ->
+                            {false, Msg}
+                    end;
+                #quest{finish = ?false} ->
+                    {false, ?T("任务未完成")};
+                #quest{} ->
+                    {false, ?T("奖励已领取")};
+                _ ->
+                    {false, ?T("参数错误")}
+            end;
+        _ ->
+            {false, ?T("活动已结束")}
+    end.
+
+%% @doc 推送任务进度变化
+push_quest_info(NewQuest) ->
+    CliQuest = to_cli(NewQuest),
+    sys_conn:pack_send(25911, CliQuest).
+
+%% 判断当前可领取哪些任务,活动变化修正角色数据
+do_ref_quest(Role = #role{m_holiday_return_feat = #m_holiday_return_feat{period = OldPeriod, quest_list = L}, m_holiday_return = #m_holiday_return{end_time = HolidayEndTime}}) ->
+    case holiday_return:check_open(Role) of
+        {ok, Period} ->
+            %% 活动未改变 处理任务重置 兼容新任务
+            %% 1：删除过期的任务
+            Now = date:unixtime(),
+            L1 = [Q || Q = #quest{end_time = EndTime} <- L, EndTime > Now],
+            %% 2：加载新任务
+            L2 = add_new(Role, Period, L1, Now, HolidayEndTime),
+            %% 3:任务修正
+            L3 = quest_revise:do_list(Role, holiday_return_feat, L2),
+            %% 4:删除全部任务触发器，先删除触发器，再重新触发
+            DelQ = [T || T <- L],
+            Role1 = del_quest(DelQ, Role),
+            %% 5：加载任务
+            {NewL, Role2 = #role{m_holiday_return_feat = MLanterm}} = quest:load_quest(L3, [], holiday_return_feat, Role1),
+            NewMLanterm = case OldPeriod == Period of
+                              true -> MLanterm#m_holiday_return_feat{period = Period, quest_list = NewL};
+                              _ -> MLanterm#m_holiday_return_feat{period = Period, quest_list = NewL}
+                          end,
+            Role2#role{m_holiday_return_feat = NewMLanterm};
+        _ ->
+            Role
+    end.
+
+%% 兼容新任务处理
+add_new(Role, Period, L, Now, HolidayEndTime) ->
+    QuestList = holiday_return_data:get_quest_by_camp_id(Period),
+    add_new2(QuestList, L, Role, Now, [], HolidayEndTime).
+add_new2([], _OldQuest, _Role, _Now, L, _HolidayEndTime) ->
+    L;
+add_new2([Id|Ids], OldQuest, Role, Now, L, HolidayEndTime) ->
+    case lists:keyfind(Id, #quest.id, OldQuest) of
+        Q = #quest{} ->
+            add_new2(Ids, OldQuest, Role, Now, [Q | L], HolidayEndTime);
+        _ ->
+            #holiday_return_feat_data{ref_day = RefDay, progress = Progress} = holiday_return_data:get_quest(Id),
+            Progress1 = quest_prog_init:do(Role, Progress, Id),
+            Finish = case [false || #quest_progress{finish = ?false} <- Progress1] of
+                         [] -> ?true;
+                         _ -> ?false
+                     end,
+            EndTime = min(Now + date:now_diff(RefDay, {0, 0, 0}), HolidayEndTime),
+            NewQuest = #quest{id = Id, finish = Finish, progress = Progress1, end_time = EndTime},
+            add_new2(Ids, OldQuest, Role, Now, [NewQuest | L], HolidayEndTime)
+    end.
+
+%% @doc 删除任务触发器
+-spec del_quest([#quest{}], #role{}) -> #role{}.
+del_quest([], Role) -> Role;
+del_quest([#quest{progress = Progress}|Other], Role) ->
+    Tids = [Tid || #quest_progress{finish = ?false, trigger = Tid} <- Progress, is_tuple(Tid)],
+    NewRole = role_trigger:del(Tids, Role),
+    del_quest(Other, NewRole).

@@ -1,0 +1,46 @@
+apply plugin: 'com.android.library'
+
+android {
+    compileSdkVersion PROP_COMPILE_SDK_VERSION.toInteger()
+    buildToolsVersion PROP_BUILD_TOOLS_VERSION
+
+    defaultConfig {
+        minSdkVersion PROP_MIN_SDK_VERSION
+        targetSdkVersion PROP_TARGET_SDK_VERSION
+        multiDexEnabled true
+        versionCode 1
+        versionName "1.0"
+    }
+
+    sourceSets.main {
+        aidl.srcDir "../java/src"
+        java.srcDir "../java/src"
+        res.srcDir "../java/res"
+        jniLibs.srcDir "../java/libs"
+        manifest.srcFile "AndroidManifest.xml"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+    repositories {
+    flatDir {
+        dirs 'libs'   // aar目录
+        }
+    } 
+   
+}
+
+dependencies {
+    api fileTree(dir: '../java/libs', exclude:['android-support-v4.jar'], include: ['*.jar'])
+    implementation project(':libcocos2dx')
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+//    implementation(name: 'googlem-2.0.2', ext: 'aar')
+//    implementation(name: 'eyoukrsdklib-4.4.0', ext: 'aar')
+//    implementation(name: 'facebooklib-4.33.0', ext: 'aar')
+//    implementation(name: 'pushlib-2.4.5', ext: 'aar')
+   
+}

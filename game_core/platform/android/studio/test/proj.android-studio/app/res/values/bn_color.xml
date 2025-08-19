@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="yh_white">#FFFFFF</color>
+    <color name="yh_blue">#29b6eb</color>
+    <color name="yh_blue_click">#aa29b6eb</color>
+    <color name="yh_black">#000</color>
+    <color name="yh_transparent">#00000000</color>
+    <color name="yh_back_gray">#EAEBEC</color>
+    <color name="yh_gainsboro">#DCDCDC</color>
+    <!-- 文字的灰色 -->
+    <color name="yh_text_gray">#ACACAC</color>
+    <!-- 滚动加载条的背景颜色 -->
+    <color name="yh_hint_gray_20">#F2808080</color>
+    <!-- 按钮的背景颜色 -->
+    <color name="yh_btn_gray">#C1C8D7</color>
+    <color name="yh_btn_gray_click">#aaC1C8D7</color>
+    <!-- 悬浮窗翻转隐藏的边框背景颜色 和 浅黑的线框颜色 -->
+    <color name="yh_light_black">#424242</color>
+    <!-- 输入框EditText的颜色 -->
+    <color name="yh_background_gray">#E6E6E6</color>
+
+
+    <color name="bn_float_hint_orange">#FD8700</color>
+    <color name="bn_hint_red">#FF0000</color>
+
+</resources>

@@ -1,0 +1,122 @@
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion PROP_COMPILE_SDK_VERSION.toInteger()
+    buildToolsVersion PROP_BUILD_TOOLS_VERSION
+
+    defaultConfig {
+        applicationId PRO_APPLICATION_ID
+        minSdkVersion PROP_MIN_SDK_VERSION
+        targetSdkVersion PROP_TARGET_SDK_VERSION
+        multiDexEnabled true
+
+        //-------------------------------------sdk------------------------
+        //AF Key
+        resValue 'string', 'facebook_app_id', '701604588381242'     // Facebook App ID
+        resValue 'string', 'fb_login_protocol_scheme', 'fb701604588381242'      // Facebook 登录协议：fb + Facebook App ID
+        resValue 'string', 'facebook_client_token', '41aa3b366a9c4407059915e2d88875ed'      //
+        resValue 'string', 'af_dev_key', 's4oXbpkAW4fwqV8jqax7S3'       //AF Key
+
+        resValue 'string', 'official_website', ''        // 官网或Facebook主页的链接 https://www.facebook.com/017/
+        // 官网或Facebook主页的链接
+
+
+
+        resValue 'string', 'gzrparam', '38d4f2eb5864b2bb7899f04e7ead3d3d1cc5bd0dd084d290d46cb7e733361198e7c58b272e696e4b4888005ae3a1ebee3d4fab33ca2b03dd51269fbc915f803dd304c517249bfaaea4f2ac991ff1483c530196c00e75e06496bf5f849cf64eeed4c20e312849eeb511567554e0de183383d48b9e201b584acc3f242f2f53b23caae6dc415f181964'     //
+
+
+        // 这里不要动
+        manifestPlaceholders = [
+                FACEBOOK_APP_ID : "@string/facebook_app_id",
+                FACEBOOK_LOGIN_PROTOCOL_SCHEME : "@string/fb_login_protocol_scheme",
+                FACEBOOK_LOGIN_CLIENT_TOKEN : "@string/facebook_client_token",
+        ]
+
+    }
+
+    sourceSets.main {
+        java.srcDir "src"
+        res.srcDir "res"
+        jniLibs.srcDir "libs"
+        manifest.srcFile "AndroidManifest.xml"
+        assets.srcDir "assets"
+    }
+
+    signingConfigs {
+
+       release {
+            if (project.hasProperty("RELEASE_STORE_FILE")) {
+                storeFile file(RELEASE_STORE_FILE)
+                storePassword RELEASE_STORE_PASSWORD
+                keyAlias RELEASE_KEY_ALIAS
+                keyPassword RELEASE_KEY_PASSWORD
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (project.hasProperty("RELEASE_STORE_FILE")) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    packagingOptions {
+        exclude 'META-INF/DEPENDENCIES'
+//        exclude 'META-INF/NOTICE'
+//        exclude 'META-INF/LICENSE'
+//        exclude 'META-INF/LICENSE.txt'
+//        exclude 'META-INF/NOTICE.txt'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+
+    repositories {
+        flatDir { dirs 'libs' }
+    }
+
+    sourceSets{
+        main{
+            jniLibs.srcDirs = ['libs']
+        }
+    }
+
+//    repositories {
+//    flatDir {
+//        dirs 'libs'   // aar目录
+//        }
+//    }
+}
+
+dependencies {
+    api fileTree(dir: 'libs', include: ['*.jar',"*.aar"])
+    api project(':game_core')
+    api project(':libcocos2dx')
+    implementation 'com.android.support:support-v4:28.0.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.0.1'
+    implementation 'androidx.appcompat:appcompat:1.2.0'
+    implementation 'com.google.firebase:firebase-bom:28.0.1'
+    implementation 'com.google.firebase:firebase-analytics'
+    implementation 'com.android.billingclient:billing:6.0.0'
+    implementation 'androidx.fragment:fragment:1.2.4'
+    implementation 'com.facebook.android:facebook-android-sdk:[8,9)'
+    implementation 'com.facebook.android:facebook-login:latest.release'
+    implementation 'com.google.firebase:firebase-core:17.4.2'
+    implementation 'com.google.firebase:firebase-auth:19.3.1'
+    implementation 'com.google.android.gms:play-services-auth:18.0.0'
+    implementation 'com.appsflyer:af-android-sdk:6.3.2'
+    implementation 'com.android.installreferrer:installreferrer:1.1.2'
+    implementation 'com.android.volley:volley:1.1.1'
+
+    implementation 'com.android.support:multidex:1.0.3'
+    implementation 'com.hjq:xxpermissions:8.2'
+    //implementation files('libs/agxjl-sdk-release.aar')
+}
+
+apply plugin:'com.google.gms.google-services'

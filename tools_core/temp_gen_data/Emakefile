@@ -1,0 +1,16 @@
+{
+	[
+		'./*'
+		,'upload_file/cfg/*'
+		,'../gen_data/core/*'
+		,'../gen_data/editor/data/map/*'
+		,'../gen_data/editor/data/battle_map/*'
+		,'../../tools/gen_data/kv.erl'
+	]
+	,[
+		debug_info
+		,{hipe, [o3]}
+		,{i, "../gen_data/inc"}
+		,{outdir, "./ebin"}
+	]
+}.

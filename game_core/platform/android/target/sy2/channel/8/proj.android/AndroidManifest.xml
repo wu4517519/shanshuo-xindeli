@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+      package="com.tencent.tmgp.zsry1"
+      android:versionCode="6"
+      android:versionName="1.0.6"
+      android:installLocation="auto">
+
+    <uses-sdk android:minSdkVersion="9"  android:targetSdkVersion="22" />
+    <uses-feature android:glEsVersion="0x00020000" />
+
+    <application android:label="@string/sjapp_name"
+                 android:icon="@drawable/icon">
+					 
+        <!-- Tell Cocos2dxActivity the name of our .so -->
+        <meta-data android:name="android.app.lib_name"
+                  android:value="cocos2dlua" />
+					  
+        <activity android:name="com.game.sdk.GameSdkActivity"
+                  android:screenOrientation="sensorLandscape"
+                  android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+                  android:configChanges="orientation|keyboardHidden|screenSize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:screenOrientation="portrait"
+            android:name="com.game.core.WebcamActivity"
+            android:launchMode="singleTop">
+        </activity>
+
+        <!-- 通用功能配置节点 start -->
+        <!-- PayActivity -->
+        <activity
+            android:name="com.shiyue.game.pay.Sy_PaymentActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:theme="@style/Sj_Transparent" />
+        <activity
+            android:name="com.shiyue.game.user.AgreeActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:launchMode="singleTop"
+            android:screenOrientation="landscape"
+            android:theme="@style/Sj_Transparent" />
+        <activity
+            android:name="com.shiyue.game.user.Sy_PhloginActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:screenOrientation="landscape"
+            android:theme="@style/Sj_Transparent" />
+        <activity
+            android:name="com.shiyue.game.user.Sy_RegisterActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:launchMode="singleInstance"
+            android:screenOrientation="landscape"
+            android:theme="@style/Sj_Transparent" />
+        <activity
+            android:name="com.shiyue.game.user.LoginActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:theme="@style/Sj_Transparent" />
+        <activity
+            android:name="com.shiyue.game.user.NoticeActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:launchMode="singleTop"
+            android:screenOrientation="landscape"
+            android:theme="@style/Sj_Transparent" />
+        <activity
+            android:name="com.shiyue.game.user.Sy_FindpwdActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:launchMode="singleTop"
+            android:screenOrientation="landscape"
+            android:theme="@style/Sj_Transparent" />
+        <activity
+            android:name="com.shiyue.game.user.SetpwdActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:theme="@style/Sj_Transparent" />
+        <!--绑定手机号-->
+        <activity
+            android:name="com.shiyue.game.user.Sy_BindPhoneActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:theme="@style/Sj_Transparent" />
+        <!--实名制认证-->
+        <activity
+            android:name="com.shiyue.game.user.Sy_RealNameActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:theme="@style/Sj_Transparent" />
+        <!--AssistActivity-->
+        <activity
+            android:name="com.tencent.connect.common.AssistActivity"
+            android:launchMode="singleInstance"
+            android:screenOrientation="portrait"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- LittleHelper-2017.8.25 -->
+        <activity
+            android:name="com.shiyue.game.user.LittleHelper"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:launchMode="singleTop"
+            android:screenOrientation="landscape"
+            android:theme="@style/Sj_Transparent" />
+        <service android:name="com.shiyue.game.utils.MyFloatService" />
+        <!--ReBindPhoneActivity-2017-9.15 -->
+        <activity
+            android:name="com.shiyue.game.user.Sy_ReBindPhoneActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:launchMode="singleTop"
+            android:screenOrientation="landscape"
+            android:theme="@style/Sj_Transparent" />
+        <!--权限申请Activity 20179.18-->
+        <activity
+            android:name="com.shiyue.game.user.UtilsActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:launchMode="singleTop"
+            android:screenOrientation="landscape"
+            android:theme="@style/DialogTransparent" />
+        <!--ChangePassword 2017.11.4 -->
+        <activity
+            android:name="com.shiyue.game.user.ChangePassword"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:launchMode="singleTop"
+            android:screenOrientation="landscape"
+            android:theme="@style/Sj_Transparent" />
+        <!-- Verification_Phone_Activity 2017.11.18 -->
+        <activity 
+            android:name="com.shiyue.game.user.Verification_Phone_Activity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:launchMode="singleTop"
+            android:screenOrientation="landscape"
+            android:theme="@style/Sj_Transparent"/>
+        <!-- 通用功能配置节点 end -->
+
+
+        <!-- 第三方登录功能配置节点（旧版） start -->
+        <!--众神召唤微信登录参数-->
+        <activity
+            android:name="com.tencent.tmgp.zsry1.wxapi.WXEntryActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:label="众神荣耀光明手游"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"  />
+        <!--众神召唤QQ登录参数-->
+        <activity
+            android:name="com.tencent.tauth.AuthActivity"
+            android:launchMode="singleTask"
+            android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <!-- <data android:scheme="tencent101387230" /> -->
+                <data android:scheme="tencent101420001" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+    <supports-screens android:anyDensity="true"
+                      android:smallScreens="true"
+                      android:normalScreens="true"
+                      android:largeScreens="true"
+                      android:xlargeScreens="true"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>  
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>  
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>  
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>  
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+  	<uses-permission android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS"/>
+ 	<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+ 	<uses-permission android:name="android.permission.READ_LOGS"/>
+	<uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.BATTERY_STATS" />
+    <uses-permission android:name="android.permission.RESTART_PACKAGES" />
+    <uses-permission android:name="android.permission.BROADCfAST_STICKY" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <uses-permission android:name="android.permission.RECEIVE_USER_PRESENT" />
+    <!--<uses-permission android:name="android.permission.CAMERA" /> -->
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
+    <!-- 个推SDK权限配置开始 -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.GET_TASKS" />
+    <!-- ibeancon 需要蓝?权限 -->
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+    <!-- ?持个推3.0 电?围栏功能 -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- 浮动通知权限 -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name=""/>
+</manifest> 

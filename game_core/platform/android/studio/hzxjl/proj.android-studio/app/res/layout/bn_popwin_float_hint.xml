@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="100dp"
+    android:background="@drawable/bn_float_hide_prompt_bg"
+    >
+
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:id="@+id/bn_rl_content"
+        >
+        <ImageView
+            android:contentDescription="关闭"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_centerHorizontal="true"
+            android:src="@drawable/bn_float_hide_prompt_01"
+            android:id="@+id/bn_iv_content"
+            />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_below="@+id/bn_iv_content"
+            android:textColor="@color/yh_white"
+            android:text="拖到此处隐藏"
+            android:id="@+id/yh_tv_content"
+            />
+    </RelativeLayout>
+
+
+
+</RelativeLayout>

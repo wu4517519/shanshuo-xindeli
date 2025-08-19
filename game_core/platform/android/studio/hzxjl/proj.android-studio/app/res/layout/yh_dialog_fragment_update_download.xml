@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/yh_activity_container"
+    >
+
+    <RelativeLayout
+        android:layout_width="320dp"
+        android:layout_height="wrap_content"
+        android:padding="36dp"
+        >
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="正在更新"
+            android:id="@+id/yh_tv_hint"
+            android:layout_centerHorizontal="true"
+            android:textColor="@color/yh_blue"
+            />
+
+        <ProgressBar
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            style="@android:style/Widget.ProgressBar.Horizontal"
+            android:id="@+id/yh_pb_content"
+            android:layout_below="@+id/yh_tv_hint"
+            android:layout_marginTop="12dp"
+            android:progressDrawable="@drawable/yh_progress_dl"
+            />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:layout_alignParentRight="true"
+            android:layout_below="@+id/yh_pb_content"
+            android:layout_marginTop="2dp"
+            android:id="@+id/yh_tv_progress"
+            android:textColor="@color/yh_black"
+            />
+
+
+        <Button
+            android:layout_width="118dp"
+            android:layout_height="40dp"
+            android:text="暂停"
+            android:background="@drawable/yh_round_blue_button"
+            android:textColor="@color/yh_white"
+            android:textSize="16sp"
+            style="?android:attr/borderlessButtonStyle"
+            android:id="@+id/yh_btn_stop"
+            android:layout_below="@+id/yh_tv_progress"
+            android:layout_marginTop="12dp"
+            />
+
+        <Button
+            android:layout_alignTop="@+id/yh_btn_stop"
+            android:layout_width="118dp"
+            android:layout_height="40dp"
+            android:text="取消"
+            android:background="@drawable/yh_round_blue_button"
+            android:textColor="@color/yh_white"
+            android:textSize="16sp"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_alignParentRight="true"
+            android:id="@+id/yh_btn_close"
+
+            />
+
+    </RelativeLayout>
+
+</FrameLayout>

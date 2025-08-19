@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <ImageView
+        android:contentDescription="账号类型"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:src="@drawable/bn_user"
+        android:padding="6dp"
+        android:id="@+id/bn_iv_phone"
+        android:layout_centerVertical="true"
+        />
+    <ImageView
+        android:contentDescription="账号清除"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:src="@drawable/yh_close"
+        android:layout_alignParentRight="true"
+        android:padding="12dp"
+        android:layout_centerVertical="true"
+        android:id="@+id/yh_iv_close"
+        />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="3dp"
+        android:paddingBottom="3dp"
+        android:layout_toLeftOf="@+id/yh_iv_close"
+        android:layout_toRightOf="@+id/bn_iv_phone"
+        android:layout_marginLeft="6dp"
+        android:layout_centerVertical="true"
+        >
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@null"
+            android:maxLines="1"
+            android:id="@+id/bn_edt_username"
+            android:textColor="@color/yh_black"
+            android:gravity="center_vertical"
+            />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:id="@+id/bn_tv_cdata"
+            android:visibility="gone"
+            android:textColor="@color/yh_text_gray"
+            android:textSize="12sp"
+            />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:id="@+id/bn_tv_crole"
+            android:visibility="gone"
+            android:textColor="@color/yh_text_gray"
+            android:textSize="12sp"
+            />
+    </LinearLayout>
+
+</RelativeLayout>

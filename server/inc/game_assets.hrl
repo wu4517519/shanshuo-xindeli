@@ -1,0 +1,47 @@
+%%-------配置自动生成--------
+%% 资产
+%%-----------------------------
+-ifndef(GAME_ASSETS_H_).
+-define(GAME_ASSETS_H_, 1).
+
+-define(assets_coin, 1). %% ?T("金币") 
+-define(assets_silver_coin, 2). %% ?T("弃用") 
+-define(assets_gold, 3). %% ?T("钻石") 
+-define(assets_red_gold, 4). %% ?T("红钻（弃用）") 
+-define(assets_exp, 5). %% ?T("冒险者经验") 
+-define(assets_partner_exp, 6). %% ?T("英雄经验（弃用）") 
+-define(assets_energy, 7). %% ?T("远航情报") 
+-define(assets_arena_cent, 8). %% ?T("竞技声望") 
+-define(assets_activity, 9). %% ?T("活跃度") 
+-define(assets_guild, 10). %% ?T("公会贡献") 
+-define(assets_hero_soul, 11). %% ?T("神格") 
+-define(assets_feat_point, 12). %% ?T("成就点") 
+-define(assets_boss_point, 13). %% ?T("橙装碎片（弃用）") 
+-define(assets_friend_point, 14). %% ?T("友情点") 
+-define(assets_red_gold_or_gold, 15). %% ?T("蓝（红）钻（弃用）") 
+-define(assets_guild_exp, 16). %% ?T("公会经验") 
+-define(assets_star_hun, 17). %% ?T("星魂结晶（弃用）") 
+-define(assets_star_point, 18). %% ?T("探宝积分") 
+-define(assets_arena_coin, 19). %% ?T("竞猜币") 
+-define(assets_arena_guesscent, 20). %% ?T("冠军积分") 
+-define(assets_sky_coin, 21). %% ?T("天梯积分") 
+-define(assets_hero_exp, 22). %% ?T("英雄经验") 
+-define(assets_recruit_hero, 23). %% ?T("召唤积分") 
+-define(assets_recruithigh_hero, 24). %% ?T("先知结晶") 
+-define(assets_expedition_medal, 25). %% ?T("征战勋章") 
+-define(assets_artifact_bless, 26). %% ?T("祝福值") 
+-define(assets_elite_coin, 27). %% ?T("荣誉徽章") 
+-define(assets_holy_eqm_coin, 28). %% ?T("神装碎片") 
+-define(assets_skin_debris, 29). %% ?T("皮肤碎片") 
+-define(assets_cluster_coin, 30). %% ?T("勇者印记") 
+-define(assets_home_coin, 31). %% ?T("家园币") 
+-define(assets_hallow_refine, 32). %% ?T("烈阳晶石") 
+-define(assets_cluster_guess_coin, 33). %% ?T("高级竞猜币") 
+-define(assets_cluster_guess_cent, 34). %% ?T("冠军币") 
+-define(assets_feather_exchange, 35). %% ?T("圣羽") 
+-define(assets_brave_symbol, 36). %% ?T("勇者凭证") 
+-define(assets_peak_guess_coin, 37). %% ?T("巅峰竞猜币") 
+-define(assets_peak_guess_cent, 38). %% ?T("巅峰币") 
+-define(assets_predict_point, 39). %% ?T("星命卡牌") 
+
+-endif.

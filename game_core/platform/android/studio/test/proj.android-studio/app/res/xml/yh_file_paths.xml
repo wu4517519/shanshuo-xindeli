@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!--<external-path path="Android/data/com.ibingniao.sdk.mindabs" name="files_root" />-->
+    <external-path path="." name="external_storage_root" />
+    <!--<external-files-path path="update" name="yh_update_file" />-->
+</paths>

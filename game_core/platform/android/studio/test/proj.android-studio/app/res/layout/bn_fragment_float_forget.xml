@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    >
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="12dp"
+        >
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            android:text="您的游戏账号："
+            android:id="@+id/bn_tv_username"
+            android:textSize="16sp"
+            android:textColor="@color/yh_black"
+            android:textIsSelectable="true"
+            />
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:padding="4dp"
+            android:background="@drawable/yh_gray_background"
+            >
+            <ImageView
+                android:contentDescription="密码图标"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/bn_float_user"
+                android:layout_centerVertical="true"
+                android:id="@+id/bn_iv_password"
+                />
+
+            <ImageView
+                android:contentDescription="密码清空"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_alignParentRight="true"
+                android:padding="8dp"
+                android:src="@drawable/yh_edit_clear"
+                android:id="@+id/bn_iv_pw_clear"
+                android:visibility="gone"
+                />
+
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_toRightOf="@+id/bn_iv_password"
+                android:background="@null"
+                android:layout_marginLeft="8dp"
+                android:hint="请输入您的密码"
+                android:id="@+id/bn_edt_password"
+                android:inputType="text"
+                android:maxLines="1"
+                android:textSize="16sp"
+                android:layout_toLeftOf="@+id/bn_iv_pw_clear"
+                android:textColor="@color/yh_black"
+                android:textCursorDrawable="@drawable/yh_cursor_color"
+                />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:padding="4dp"
+            android:background="@drawable/yh_gray_background"
+            >
+            <ImageView
+                android:contentDescription="新密码图标"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/bn_float_lock"
+                android:layout_centerVertical="true"
+                android:id="@+id/bn_iv_new_password"
+                />
+
+            <ImageView
+                android:contentDescription="新密码清空"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_alignParentRight="true"
+                android:padding="8dp"
+                android:src="@drawable/yh_edit_clear"
+                android:id="@+id/bn_iv_npw_clear"
+                android:visibility="gone"
+                />
+
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_toRightOf="@+id/bn_iv_new_password"
+                android:background="@null"
+                android:layout_marginLeft="8dp"
+                android:id="@+id/bn_edt_new_password"
+                android:hint="请输入新密码（6-14位）"
+                android:inputType="textPassword"
+                android:maxLines="1"
+                android:textSize="16sp"
+                android:layout_toLeftOf="@+id/bn_iv_npw_clear"
+                android:textColor="@color/yh_black"
+                android:textCursorDrawable="@drawable/yh_cursor_color"
+                />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:padding="4dp"
+            android:background="@drawable/yh_gray_background"
+            >
+            <ImageView
+                android:contentDescription="再次新密码图标"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/bn_float_shield"
+                android:layout_centerVertical="true"
+                android:id="@+id/bn_iv_user_password"
+                />
+            <ImageView
+                android:contentDescription="再次新密码清空"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_alignParentRight="true"
+                android:padding="8dp"
+                android:src="@drawable/yh_edit_clear"
+                android:id="@+id/bn_iv_upw_clear"
+                android:visibility="gone"
+                />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_toRightOf="@+id/bn_iv_user_password"
+                android:background="@null"
+                android:layout_marginLeft="8dp"
+                android:id="@+id/bn_edt_suer_password"
+                android:hint="请再次输入新密码（6-14位）"
+                android:inputType="textPassword"
+                android:maxLines="1"
+                android:textSize="16sp"
+                android:layout_toLeftOf="@+id/bn_iv_upw_clear"
+                android:textColor="@color/yh_black"
+                android:textCursorDrawable="@drawable/yh_cursor_color"
+                />
+        </RelativeLayout>
+
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:text="确 认"
+            android:textColor="@color/yh_white"
+            android:background="@drawable/yh_blue_selete"
+            android:textSize="16sp"
+            android:layout_marginTop="16dp"
+            android:id="@+id/yh_btn_sure"
+            />
+
+    </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

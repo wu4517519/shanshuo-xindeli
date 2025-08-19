@@ -2603,11 +2603,10 @@ calc_hurt(AO, TO = #fight_object{pos = TPos}, SkillId, HurtType, Coefficient, Ex
 
     %% 计算暴击伤害 增加判断:存在real_attr的伤害配置时，不会暴击
     {IsCrit, HurtAfterCrit} =
-        case IsBlinding orelse (combat_buff:has_forgotten(AO) andalso not combat_util:is_ignore_buff(AO, SkillId))
-            orelse (combat_buff:has_forgotten1(AO) andalso not combat_util:is_ignore_buff(AO, SkillId)
-            orelse combat_buff:has_forgotten3(AO) andalso not combat_util:is_ignore_buff(AO, SkillId)
+        case IsBlinding orelse combat_buff:has_forgotten(AO)
+            orelse combat_buff:has_forgotten1(AO) orelse combat_buff:has_forgotten3(AO)
             orelse RealHurtOfTemAttr=/=[] orelse TarRealHurtOfTemAttr =/= [] orelse RealDps =/= 0
-            orelse RealHurtOfTemAttr2=/=[] orelse TarRealHurtOfTemAttr2 =/= [])
+            orelse RealHurtOfTemAttr2=/=[] orelse TarRealHurtOfTemAttr2 =/= []
         of
             true ->
                 %% 致盲和忘却都不能暴击

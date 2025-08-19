@@ -1129,7 +1129,6 @@ get_log_exchange_name(9) -> ?T("技能商城");
 get_log_exchange_name(16) -> ?T("探宝商城");
 get_log_exchange_name(17) -> ?T("段位商城");
 get_log_exchange_name(18) -> ?T("皮肤商城");
-get_log_exchange_name(19) -> ?T("皮肤商城1");
 get_log_exchange_name(28) -> ?T("神装商城");
 get_log_exchange_name(30) -> ?T("跨服天梯商城");
 get_log_exchange_name(31) -> ?T("先知商城");

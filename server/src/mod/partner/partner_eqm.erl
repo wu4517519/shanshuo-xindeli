@@ -165,7 +165,6 @@ auto_compound(Role = #role{lev = Lev, m_vip = #m_vip{lev = VipLev}, misc_ext = M
         _ ->
             {false, util:fbin(?T("人物~w级或VIP达到~w级开启"), [NeedLev, NeedVipLev])}
     end.
-
 merge_auto_compound([], Loss, Items) ->
     {Loss, Items};
 merge_auto_compound([{Bid, V} | T], Loss, Items) ->
@@ -179,13 +178,12 @@ merge_auto_compound([{Bid, V} | T], Loss, Items) ->
         false ->
             merge_auto_compound(T, [{Bid, V} | Loss], Items) 
     end.
-
 calc_auto_compound(NextId, Role, BaseId, Calc = #{loss := Loss, items := Items, coin := Coin}) ->
     case partner_eqm_data:get_compound(NextId) of
         #{expend := Loss1, next_id := NewNextId} ->
             case calc_auto_compound_loss(Loss1, Role, 99999, Calc) of 
                 {ok, N, _Calc} ->
-                    NewCoin = lists:sum([list_util:keyfind(?assets_coin, Loss1, 0) * N || {Bid, _} <- Loss1, Bid =:= ?assets_coin]) + Coin,
+                    NewCoin = list_util:keyfind(?assets_coin, Loss1, 0) * N + Coin,
                     NewItems = [{NextId, N} | Items],
                     Loss2 = [{Bid, V * N} || {Bid, V} <- Loss1],
                     NewLoss = item_lib:merge(Loss2, Loss),
@@ -209,26 +207,29 @@ calc_auto_compound(NextId, Role, BaseId, Calc = #{loss := Loss, items := Items, 
         _ ->
             Calc 
     end.
-
 calc_auto_compound_loss([], _Role, N, Calc) ->
     {ok, N, Calc};
+calc_auto_compound_loss([{?assets_coin, Val} | T], Role = #role{assets = #assets{coin = HasCoin}}, N, Calc = #{coin := Coin}) ->
+    NewN = min(N, (HasCoin - Coin) div Val),
+    case NewN < 1 of 
+        true ->
+            {false, 1, ?T("金币不足，无法一键合成该装备")};
+        false ->
+            calc_auto_compound_loss(T, Role, NewN, Calc#{coin := Coin + Val * NewN}) 
+    end;
 calc_auto_compound_loss([{Bid, Val} | T], Role, N, Calc = #{loss := Loss, items := Items}) ->
     Num = list_util:keyfind(Bid, Loss, 0),
     OutNum = list_util:keyfind(Bid, Items, 0),
-    {_Items, HasNum} = case Bid =:= ?assets_coin of
-                          true ->
-                              {[], Role#role.assets#assets.coin};
-                          false ->
-                              package:count(by_base_id, Bid, Role#role.p_eqm)
-                      end,
+    {_Items, HasNum} = package:count(by_base_id, Bid, Role#role.p_eqm),
     NewN = min(N, (HasNum + OutNum - Num) div Val),
     case NewN < 1 of 
         true ->
-            {false, 2, util:fbin(?T("物品 ~w 数量不足，无法合成"), [Bid])};
+            {false, 2, ?T("暂时无法合成任何装备")};
         false ->
             NewLoss = lists:keystore(Bid, 1, Loss, {Bid, Num + Val * NewN}),
             calc_auto_compound_loss(T, Role, NewN, Calc#{loss := NewLoss}) 
     end.
+
 %% @doc 穿戴装备
 -spec dress_eqm(#role{}, pos_integer(), pos_integer()) -> {ok, #role{}} | {false, bitstring()}.
 dress_eqm(Role = #role{p_eqm = #package{items = Items}, partner_bag = PB = #partner_bag{partner_list = PartnerList}}, PartnerId, 0) ->

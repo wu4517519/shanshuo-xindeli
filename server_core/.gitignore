@@ -1,0 +1,8 @@
+/Emakefile
+/ebin
+/doc
+/dev.sh
+/dldl.sh
+.erlang
+/inc
+.DS_Store

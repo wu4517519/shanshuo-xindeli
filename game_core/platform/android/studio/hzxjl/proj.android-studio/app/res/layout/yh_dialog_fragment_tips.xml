@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    >
+
+    <TextView
+        android:padding="10dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/yh_white"
+        android:background="@drawable/yh_round_blue_button"
+        android:id="@+id/yh_tv"
+        android:maxLines="1"
+        android:gravity="center"
+        />
+
+</FrameLayout>

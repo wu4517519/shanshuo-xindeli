@@ -1,0 +1,14 @@
+<resources>
+    <!-- 定义文件结尾的常用类型 -->
+    <string-array name="yh_file_endings">
+        <item>apk</item>
+        <item>rar</item>
+        <item>zip</item>
+        <item>exe</item>
+        <item>pdf</item>
+        <item>rm</item>
+        <item>avi</item>
+        <item>xls</item>
+        <item>txt</item>
+    </string-array>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="yh_base_dialog" parent="@android:style/Theme.Dialog">
+        <item name="android:windowFrame">@null</item><!--边框-->
+        <item name="android:windowIsFloating">true</item><!--是否浮现在activity之上-->
+        <item name="android:windowIsTranslucent">true</item><!--半透明-->
+        <item name="android:windowNoTitle">true</item><!--无标题-->
+        <item name="android:windowBackground">@color/yh_transparent</item><!--背景透明-->
+        <item name="android:backgroundDimEnabled">false</item><!--模糊-->
+        <item name="android:padding">0dp</item>
+    </style>
+
+    <style name="yh_dim_dialog" parent="yh_base_dialog">
+        <item name="android:backgroundDimEnabled">true</item><!--模糊-->
+    </style>
+
+    <!-- 全屏DialogFragment -->
+    <style name="yh_fullscreen_dialog" parent="yh_base_dialog">
+        <item name="android:windowIsFloating">false</item>
+    </style>
+
+    <!-- 悬浮窗详情页弹框动画 -->
+    <style name="bn_animate_dialog_horizontal" parent="android:Animation">
+        <item name="android:windowEnterAnimation">@anim/bn_dialog_enter_h</item>
+        <item name="android:windowExitAnimation">@anim/bn_dialog_exit_h</item>
+    </style>
+    <style name="bn_animate_dialog_vertical" parent="android:Animation">
+        <item name="android:windowEnterAnimation">@anim/bn_dialog_enter_v</item>
+        <item name="android:windowExitAnimation">@anim/bn_dialog_exit_v</item>
+    </style>
+
+    <!-- 提示框弹出的动画 -->
+    <style name="yh_tips_dialog_anim" parent="android:Animation">
+        <item name="android:windowEnterAnimation">@anim/bn_tips_dialog_enter</item>
+        <item name="android:windowExitAnimation">@anim/bn_tips_dialog_exit</item>
+    </style>
+
+</resources>

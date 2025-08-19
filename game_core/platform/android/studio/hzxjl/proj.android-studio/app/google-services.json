@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "256094881328",
+    "project_id": "xjl-aga",
+    "storage_bucket": "xjl-aga.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:256094881328:android:06e37467164ccfde2c8ff5",
+        "android_client_info": {
+          "package_name": "com.elfin.aga"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "256094881328-14cdd3ctjh3u5utovbidremi9g09kip9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.elfin.aga",
+            "certificate_hash": "6f21ca1e7750075fc69f8aa71566d6d6bc501c38"
+          }
+        },
+        {
+          "client_id": "256094881328-k5ebv0u3eed6a64026j4j0seh40eh60r.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAC9jOc6hQOjb6ynO-2ODcsEXYGtEaWtRQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "256094881328-k5ebv0u3eed6a64026j4j0seh40eh60r.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

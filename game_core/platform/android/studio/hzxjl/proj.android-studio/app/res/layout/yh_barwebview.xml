@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 带导航栏的webview -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:id="@+id/yh_rl_title"
+        android:background="@color/yh_white"
+        >
+        <ImageView
+            android:contentDescription="返回"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:padding="12dp"
+            android:id="@+id/yh_iv_back"
+            android:src="@drawable/yh_back"
+            />
+
+        <ImageView
+            android:contentDescription="为了让标题居中的占位view"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:padding="12dp"
+            android:id="@+id/yh_iv_empty"
+            android:layout_toRightOf="@+id/yh_iv_back"
+            />
+
+        <ImageView
+            android:contentDescription="关闭"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:padding="12dp"
+            android:id="@+id/yh_iv_close"
+            android:src="@drawable/yh_close"
+            android:layout_alignParentRight="true"
+            />
+
+        <ImageView
+            android:contentDescription="更新"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:padding="12dp"
+            android:id="@+id/yh_iv_update"
+            android:src="@drawable/yh_refresh"
+            android:layout_toLeftOf="@+id/yh_iv_close"
+            />
+
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/yh_tv_title"
+            android:layout_centerInParent="true"
+            android:textSize="18sp"
+            android:layout_toRightOf="@+id/yh_iv_empty"
+            android:layout_toLeftOf="@+id/yh_iv_update"
+            android:gravity="center"
+            android:singleLine="true"
+            android:textColor="@color/yh_text_gray"
+            />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:layout_alignParentBottom="true"
+            android:background="@color/yh_text_gray"
+            />
+
+    </RelativeLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/yh_fl_content"
+        android:layout_below="@+id/yh_rl_title"
+        ></FrameLayout>
+
+</RelativeLayout>

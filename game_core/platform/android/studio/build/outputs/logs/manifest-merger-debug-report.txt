@@ -1,0 +1,29 @@
+-- Merging decision tree log ---
+manifest
+ADDED from G:\Dev\HY_HB\client_pack\frameworks\game_core\platform\android\studio\AndroidManifest.xml:1:1-7:12
+INJECTED from G:\Dev\HY_HB\client_pack\frameworks\game_core\platform\android\studio\AndroidManifest.xml:1:1-7:12
+INJECTED from G:\Dev\HY_HB\client_pack\frameworks\game_core\platform\android\studio\AndroidManifest.xml:1:1-7:12
+	package
+		ADDED from G:\Dev\HY_HB\client_pack\frameworks\game_core\platform\android\studio\AndroidManifest.xml:1:70-93
+		INJECTED from G:\Dev\HY_HB\client_pack\frameworks\game_core\platform\android\studio\AndroidManifest.xml
+		INJECTED from G:\Dev\HY_HB\client_pack\frameworks\game_core\platform\android\studio\AndroidManifest.xml
+	xmlns:android
+		ADDED from G:\Dev\HY_HB\client_pack\frameworks\game_core\platform\android\studio\AndroidManifest.xml:1:11-69
+application
+ADDED from G:\Dev\HY_HB\client_pack\frameworks\game_core\platform\android\studio\AndroidManifest.xml:3:5-5:19
+	android:allowBackup
+		ADDED from G:\Dev\HY_HB\client_pack\frameworks\game_core\platform\android\studio\AndroidManifest.xml:3:18-44
+uses-sdk
+INJECTED from G:\Dev\HY_HB\client_pack\frameworks\game_core\platform\android\studio\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from G:\Dev\HY_HB\client_pack\frameworks\game_core\platform\android\studio\AndroidManifest.xml
+INJECTED from G:\Dev\HY_HB\client_pack\frameworks\game_core\platform\android\studio\AndroidManifest.xml
+INJECTED from G:\Dev\HY_HB\client_pack\frameworks\game_core\platform\android\studio\AndroidManifest.xml
+INJECTED from G:\Dev\HY_HB\client_pack\frameworks\game_core\platform\android\studio\AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from G:\Dev\HY_HB\client_pack\frameworks\game_core\platform\android\studio\AndroidManifest.xml
+		ADDED from G:\Dev\HY_HB\client_pack\frameworks\game_core\platform\android\studio\AndroidManifest.xml
+		INJECTED from G:\Dev\HY_HB\client_pack\frameworks\game_core\platform\android\studio\AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from G:\Dev\HY_HB\client_pack\frameworks\game_core\platform\android\studio\AndroidManifest.xml
+		ADDED from G:\Dev\HY_HB\client_pack\frameworks\game_core\platform\android\studio\AndroidManifest.xml
+		INJECTED from G:\Dev\HY_HB\client_pack\frameworks\game_core\platform\android\studio\AndroidManifest.xml

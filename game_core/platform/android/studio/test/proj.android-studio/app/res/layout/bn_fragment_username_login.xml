@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="350dp"
+    android:layout_height="wrap_content"
+    android:paddingBottom="12dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <ImageView
+        android:contentDescription="返回"
+        android:layout_width="45dp"
+        android:layout_height="45dp"
+        android:id="@+id/yh_iv_back"
+        android:padding="12dp"
+        android:src="@drawable/yh_back"
+        />
+
+    <ImageView
+        android:contentDescription="关闭"
+        android:layout_width="45dp"
+        android:layout_height="45dp"
+        android:id="@+id/yh_iv_close"
+        android:layout_alignParentRight="true"
+        android:padding="12dp"
+        android:src="@drawable/yh_close"
+        />
+
+
+    <com.ibingniao.sdk.ui.widget.BnTitleLayout
+        android:layout_width="match_parent"
+        android:layout_height="36dp"
+        android:layout_marginLeft="36dp"
+        android:layout_marginRight="36dp"
+        android:layout_marginTop="36dp"
+        android:id="@+id/bn_tl_title"
+        >
+    </com.ibingniao.sdk.ui.widget.BnTitleLayout>
+
+    <com.ibingniao.sdk.ui.widget.BnViewPager
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/bn_tl_title"
+        android:layout_marginLeft="28dp"
+        android:layout_marginRight="28dp"
+        android:id="@+id/bn_vp_content"
+        >
+    </com.ibingniao.sdk.ui.widget.BnViewPager>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/bn_vp_content"
+        android:layout_marginLeft="36dp"
+        android:layout_marginRight="36dp"
+        android:layout_marginTop="14dp"
+        >
+        <CheckBox
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:id="@+id/bn_cb"
+            android:layout_centerVertical="true"
+            android:button="@null"
+            android:background="@drawable/bn_check_login"
+            />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="用户协议"
+            android:layout_marginLeft="6dp"
+            android:layout_toRightOf="@+id/bn_cb"
+            android:layout_centerVertical="true"
+            android:textSize="14sp"
+            android:textColor="@color/yh_text_gray"
+            android:id="@+id/bn_tv_agreement"
+            />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="忘记密码"
+            android:layout_marginLeft="6dp"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:textSize="14sp"
+            android:textColor="@color/yh_blue"
+            android:id="@+id/bn_tv_forget"
+            />
+
+
+    </RelativeLayout>
+
+</RelativeLayout>

@@ -1,0 +1,2 @@
+set solib-search-path ./obj/local/armeabi
+source E:/Tools/android-ndk/android-ndk-r10c/prebuilt/common/gdb/common.setup

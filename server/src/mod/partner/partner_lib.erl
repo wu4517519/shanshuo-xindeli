@@ -785,6 +785,21 @@ get_partner_cfg_skill(Skills, SkillNum) ->
                     [{SkillM, SkillId}, {SkillM, SkillId2}, {SkillM, SkillId3}, {SkillM, SkillId4}, {SkillM, SkillId5} | Acc];
                 {SkillM, SkillId, SkillId2, SkillId3, SkillId4, SkillId5, SkillId6} when SkillM =< SkillNum ->
                     [{SkillM, SkillId}, {SkillM, SkillId2}, {SkillM, SkillId3}, {SkillM, SkillId4}, {SkillM, SkillId5}, {SkillM, SkillId6} | Acc];
+                {SkillM, SkillId, SkillId2, SkillId3, SkillId4, SkillId5, SkillId6, SkillId7} when SkillM =< SkillNum ->
+                    [{SkillM, SkillId}, {SkillM, SkillId2}, {SkillM, SkillId3}, {SkillM, SkillId4}, {SkillM, SkillId5}, {SkillM, SkillId6}, {SkillM, SkillId7} | Acc];
+                {SkillM, SkillId, SkillId2, SkillId3, SkillId4, SkillId5, SkillId6, SkillId7, SkillId8} when SkillM =< SkillNum ->
+                    [{SkillM, SkillId}, {SkillM, SkillId2}, {SkillM, SkillId3}, {SkillM, SkillId4}, {SkillM, SkillId5}, {SkillM, SkillId6}, {SkillM, SkillId7}, {SkillM, SkillId8} | Acc];
+                {SkillM, SkillId, SkillId2, SkillId3, SkillId4, SkillId5, SkillId6, SkillId7, SkillId8, SkillId9} when SkillM =< SkillNum ->
+                    [{SkillM, SkillId}, {SkillM, SkillId2}, {SkillM, SkillId3}, {SkillM, SkillId4}, {SkillM, SkillId5}, {SkillM, SkillId6}, {SkillM, SkillId7}, {SkillM, SkillId8}, {SkillM, SkillId9} | Acc];
+					
+                {SkillM, SkillId, SkillId2, SkillId3, SkillId4, SkillId5, SkillId6, SkillId7, SkillId8, SkillId9, SkillId10} when SkillM =< SkillNum ->
+                    [{SkillM, SkillId}, {SkillM, SkillId2}, {SkillM, SkillId3}, {SkillM, SkillId4}, {SkillM, SkillId5}, {SkillM, SkillId6}, {SkillM, SkillId7}, {SkillM, SkillId8}, {SkillM, SkillId9}, {SkillM, SkillId10} | Acc];
+					
+                {SkillM, SkillId, SkillId2, SkillId3, SkillId4, SkillId5, SkillId6, SkillId7, SkillId8, SkillId9, SkillId10, SkillId11} when SkillM =< SkillNum ->
+                    [{SkillM, SkillId}, {SkillM, SkillId2}, {SkillM, SkillId3}, {SkillM, SkillId4}, {SkillM, SkillId5}, {SkillM, SkillId6}, {SkillM, SkillId7}, {SkillM, SkillId8}, {SkillM, SkillId9}, {SkillM, SkillId10}, {SkillM, SkillId11} | Acc];
+					
+					
+					
                 {SkillM, SkillIdS} when SkillM =< SkillNum, is_list(SkillIdS) ->
                     lists:foldl(fun(SKillId0, Acc0) -> [{SkillM, SKillId0} | Acc0] end, [], SkillIdS);
                 _ -> Acc

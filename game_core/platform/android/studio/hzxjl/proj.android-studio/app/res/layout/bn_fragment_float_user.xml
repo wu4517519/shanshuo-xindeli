@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    >
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:background="@color/yh_blue"
+        android:id="@+id/yh_rl_title"
+        >
+        <ImageView
+            android:contentDescription="返回"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:id="@+id/yh_iv_back"
+            android:padding="12dp"
+            android:src="@drawable/yh_back"
+            android:tint="@color/yh_white"
+            />
+
+        <ImageView
+            android:contentDescription="关闭"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:id="@+id/yh_iv_close"
+            android:padding="12dp"
+            android:src="@drawable/yh_close"
+            android:tint="@color/yh_white"
+            android:layout_alignParentRight="true"
+            />
+
+        <TextView
+            android:gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:textColor="@color/yh_white"
+            android:id="@+id/yh_tv_title"
+            android:textSize="18sp"
+            />
+
+    </RelativeLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/bn_fl_user_content"
+        ></FrameLayout>
+
+</LinearLayout>

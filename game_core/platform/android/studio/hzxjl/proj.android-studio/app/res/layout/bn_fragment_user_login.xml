@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="350dp"
+    android:layout_height="wrap_content"
+    android:paddingLeft="12dp"
+    android:paddingRight="12dp"
+    android:paddingTop="28dp"
+    android:paddingBottom="12dp">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bn_black_white_90"
+        android:id="@+id/bn_rl_username"
+        >
+        <ImageView
+            android:contentDescription="账号类型"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/bn_phone"
+            android:padding="6dp"
+            android:id="@+id/bn_iv_phone"
+            />
+        <ImageView
+            android:contentDescription="账号下拉"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/bn_down"
+            android:layout_alignParentRight="true"
+            android:padding="6dp"
+            android:layout_centerVertical="true"
+            android:id="@+id/bn_iv_pull"
+            />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_toLeftOf="@+id/bn_iv_pull"
+            android:layout_toRightOf="@+id/bn_iv_phone"
+            android:background="@null"
+            android:maxLines="1"
+            android:textSize="14sp"
+            android:id="@+id/bn_edt_username"
+            android:textColor="@color/yh_black"
+            android:layout_marginLeft="6dp"
+            />
+    </RelativeLayout>
+
+
+    <Button
+        android:layout_below="@+id/bn_rl_username"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:text="登 录"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/yh_blue_selete_90"
+        android:textColor="@color/yh_white"
+        android:textSize="16sp"
+        style="?android:attr/borderlessButtonStyle"
+        android:id="@+id/bn_btn_login"
+        />
+
+    <View
+        android:layout_below="@+id/bn_btn_login"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        android:background="@color/yh_light_black"
+        android:layout_marginTop="18dp"
+        android:id="@+id/bn_v_line"
+        />
+    
+    <TextView
+        android:layout_below="@+id/bn_v_line"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="使用其他账号登录>"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="14dp"
+        android:id="@+id/bn_tv_other"
+        android:textSize="14sp"
+        android:textColor="@color/yh_blue"
+        android:layout_centerHorizontal="true"/>
+
+    <!-- 历史列表 -->
+    <ListView
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:id="@+id/bn_rv_history"
+        android:layout_below="@+id/bn_rl_username"
+        android:visibility="gone"
+        android:dividerHeight="1dp"
+        android:divider="@color/yh_light_black"
+        android:background="@drawable/bn_black_white_90"
+        android:scrollbars="none"
+        android:cacheColorHint="#00000000"
+        android:overScrollMode="never"
+        >
+    </ListView>
+
+
+</RelativeLayout>

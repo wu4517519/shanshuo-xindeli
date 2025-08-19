@@ -1,0 +1,22 @@
+
+
+1 先修改 c_arena_elite_mgr 文件663，664行，注释663行，解除664行以下注释
+	%%    TimeOut = 10 * 1000,
+	
+2 编译代码，热更至 center 服
+
+3 
+screen -ls 查看center 中心服的会话id
+
+4 screen -r center 20821服的id
+输入以下指令并回车
+	c_arena_elite_mgr:clean().
+	
+	
+5 等待10分钟后，center 服会出现如下打印信息，表示 重置赛季成功
+(sszg_center_6@127.0.0.1)9> 2025-06-04 18:48:14.672 [info] <0.193.0>c_arena_elite_mgr:idle:644 精英赛首次, 开始进入下半赛季常规赛
+
+
+6 Ctrl + A + D 退出控制台
+
+7 还原代码

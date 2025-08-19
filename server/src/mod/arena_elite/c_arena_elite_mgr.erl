@@ -661,6 +661,7 @@ idle(_Any, State) ->
 first_routine(do_clear, State = #state{}) ->
     Ts = date:unixtime(ms),
     TimeOut = date:week_next_diff([1], {0, 0, 0}) * 1000,
+%%    TimeOut = 10 * 1000,
     NewPeriod = 0,
     Switch = idle,
     sys_env:save(c_arena_elite_state, {Ts, TimeOut, NewPeriod, Switch}),

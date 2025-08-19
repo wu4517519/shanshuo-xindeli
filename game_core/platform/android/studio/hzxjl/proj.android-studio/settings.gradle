@@ -1,0 +1,7 @@
+include ':libcocos2dx'
+project(':libcocos2dx').projectDir = new File(settingsDir, '../../cocos2d-x/cocos/platform/android/libcocos2dx')
+include ':game_core'
+project(':game_core').projectDir = new File(settingsDir, '../../game_core/platform/android/studio')
+include ':agxjl-sdk'
+include ':game'
+project(':game').projectDir = new File(settingsDir, 'app')

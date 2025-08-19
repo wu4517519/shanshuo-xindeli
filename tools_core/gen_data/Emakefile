@@ -1,0 +1,18 @@
+{
+	[
+		'./*'
+		,'cfg/*'
+		,'core/*'
+		,'valid_file/*'
+		,'editor/data/map/*'
+		,'editor/data/battle_map/*'
+		,'../../tools/gen_data/cfg/*'
+		,'../../tools/gen_data/*'
+	]
+	,[
+		debug_info
+		,{hipe, [o3]}
+		,{i, "./inc"}
+		,{outdir, "./ebin"}
+	]
+}.

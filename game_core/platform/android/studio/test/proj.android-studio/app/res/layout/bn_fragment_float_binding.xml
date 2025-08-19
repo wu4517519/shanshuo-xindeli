@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ScrollView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:scrollbars="none">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp"
+        >
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="您的游戏账号为："
+            android:id="@+id/bn_tv_username"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:textColor="@color/yh_black"
+            android:textIsSelectable="true"
+            />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="为了您的账号安全，请绑定手机号码"
+            android:layout_marginTop="6dp"
+            android:textColor="@color/bn_hint_red"
+            android:layout_below="@+id/bn_tv_username"
+            android:id="@+id/yh_tv_hint"
+            android:textSize="16sp"
+            />
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:padding="4dp"
+            android:layout_below="@+id/yh_tv_hint"
+            android:id="@+id/bn_rl_phone"
+            android:background="@drawable/yh_gray_background"
+            >
+            <ImageView
+                android:contentDescription="账号图标"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/bn_float_user"
+                android:layout_centerVertical="true"
+                android:id="@+id/bn_iv_phone"
+                />
+
+            <ImageView
+                android:contentDescription="清空"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_alignParentRight="true"
+                android:padding="8dp"
+                android:src="@drawable/yh_edit_clear"
+                android:id="@+id/bn_iv_clear"
+                android:visibility="gone"
+                />
+
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_toRightOf="@+id/bn_iv_phone"
+                android:background="@null"
+                android:layout_marginLeft="8dp"
+                android:hint="请输入手机号"
+                android:id="@+id/bn_edt_phone"
+                android:maxLines="1"
+                android:inputType="number"
+                android:textSize="16sp"
+                android:layout_toLeftOf="@+id/bn_iv_clear"
+                android:textColor="@color/yh_black"
+                android:textCursorDrawable="@drawable/yh_cursor_color"
+                />
+        </RelativeLayout>
+
+        <Button
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="@drawable/bn_blue_chestnut"
+            android:layout_alignParentRight="true"
+            android:layout_below="@+id/bn_rl_phone"
+            android:layout_marginTop="16dp"
+            android:id="@+id/bn_btn_code"
+            android:text="获取验证码"
+            android:textColor="@color/yh_white"
+            android:textSize="16sp"
+            android:paddingLeft="6dp"
+            android:paddingRight="6dp"
+            android:minWidth="50dp"
+            />
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:padding="4dp"
+            android:layout_below="@+id/bn_rl_phone"
+            android:id="@+id/bn_rl_code"
+            android:layout_toLeftOf="@+id/bn_btn_code"
+            android:layout_marginRight="12dp"
+            android:background="@drawable/yh_gray_background"
+            >
+            <ImageView
+                android:contentDescription="验证码图标"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/bn_float_shield"
+                android:layout_centerVertical="true"
+                android:id="@+id/bn_iv_code"
+                />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_toRightOf="@+id/bn_iv_code"
+                android:background="@null"
+                android:layout_marginLeft="8dp"
+                android:hint="请输入验证码"
+                android:id="@+id/bn_edt_code"
+                android:maxLines="1"
+                android:textSize="16sp"
+                android:inputType="text"
+                android:textColor="@color/yh_black"
+                android:textCursorDrawable="@drawable/yh_cursor_color"
+                />
+        </RelativeLayout>
+
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:background="@drawable/yh_blue_selete"
+            android:layout_alignParentRight="true"
+            android:layout_below="@+id/bn_rl_code"
+            android:layout_marginTop="16dp"
+            android:id="@+id/yh_btn_sure"
+            android:text="确 认"
+            android:textColor="@color/yh_white"
+            android:textSize="16sp"
+            />
+
+    </RelativeLayout>
+
+    </ScrollView>
+
+</LinearLayout>

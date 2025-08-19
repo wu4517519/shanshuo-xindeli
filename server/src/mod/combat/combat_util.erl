@@ -10,7 +10,7 @@
     skill_id_of_group/2, save_skill_cd/4]).
 
 -export([is_all_ready/1, take_ready/2, is_all_play_over/1, play_over/2, reset_play/1, quit_combat/2,
-    is_auto/2, is_offline/2, change_offline_state/3, is_all_offline/1, 
+    is_auto/2, is_offline/2, change_offline_state/3, is_all_offline/1,
     load_map/2, is_map_all_load/1, reset_is_ready/1]).
 
 -export([all_objects/0, alive_objects/0, alive_objects/1, is_dead/1, a_objects/0, b_objects/0, distance/1]).
@@ -26,7 +26,7 @@
 
 -export([need_enter_combat/1, group/1, enemy_group/1, calc_formation_attr/2]).
 -export([lookup/2]).
--export([is_hallows/1, is_ignore_buff/2]).
+-export([is_hallows/1]).
 -export([calc_sprite_cd/0]).
 -export([passive_skill_gen_attr/1]).
 -export([special_cond_revive/1, is_hurt_skill/1]).
@@ -134,7 +134,7 @@ set_combat_group(Combat, [CombatRoleA = #combat_role{is_auto = IsAAuto}, CombatR
 
 %% 是否需要进入战斗判断
 need_enter_combat(#combat{is_robot = 1}) -> false;
-need_enter_combat(#combat{type = CombatType}) -> 
+need_enter_combat(#combat{type = CombatType}) ->
     need_enter_combat(CombatType);
 need_enter_combat(CombatType) ->
     combat_type_data:need_enter_combat(CombatType).
@@ -182,10 +182,10 @@ get_order_list() ->
 %% 获取可出手圣器
 get_order_hallows(Group, Pos) ->
     case combat_dict:get_hallows_round(Group) >= ?HALLOWS_ACTION_ROUND of
-        true -> 
+        true ->
             combat_dict:init_hallows_round(Group),
             combat_dict:object(Pos);
-        _ -> null 
+        _ -> null
     end.
 
 %% @doc 排序对象
@@ -201,22 +201,22 @@ order_list_p() ->
 
 pos_distance_when_next_wave() ->
     [{A, 0, ?COMBAT_GROUP_A} || A <- combat_dict:all_a()] ++
-        [{B, 0, ?COMBAT_GROUP_B} || B <- combat_dict:all_b()].
+    [{B, 0, ?COMBAT_GROUP_B} || B <- combat_dict:all_b()].
 
 %% @doc 准备
 -spec take_ready(RId::{integer(), binary()}, #combat{}) -> #combat{}.
 
 take_ready(RId, Combat = #combat{combat_roles = CombatRoles}) ->
     Combat1 = case lists:keyfind(RId, #combat_role.id, CombatRoles) of
-        false ->
-            ?ERR("take ready error ~w", [RId]),
-            Combat;
-        CRole = #combat_role{is_ready = false} ->
-            CRole1 = CRole#combat_role{is_ready = true},
-            Combat#combat{combat_roles = lists:keyreplace(RId, #combat_role.id, CombatRoles,CRole1)};
-        _Other ->
-            Combat
-    end,
+                  false ->
+                      ?ERR("take ready error ~w", [RId]),
+                      Combat;
+                  CRole = #combat_role{is_ready = false} ->
+                      CRole1 = CRole#combat_role{is_ready = true},
+                      Combat#combat{combat_roles = lists:keyreplace(RId, #combat_role.id, CombatRoles,CRole1)};
+                  _Other ->
+                      Combat
+              end,
     Combat1.
 
 
@@ -235,10 +235,10 @@ load_map(Rid, Combat = #combat{combat_roles = CombatRoles}) ->
 
 is_map_all_load(#combat{combat_roles = CombatRoles}) ->
     lists:all(fun(#combat_role{is_offline = IsOffline, is_load_map_finish = IsLoad}) ->
-                    case IsOffline of
-                        true -> true;
-                        false -> IsLoad
-                    end
+        case IsOffline of
+            true -> true;
+            false -> IsLoad
+        end
               end, CombatRoles).
 
 %% @doc 客户端播放完
@@ -388,9 +388,9 @@ use_active_skill(ActorPos, TargetPos0, SkillId0, IsTriggered, MapArgs) ->
     %% 判断有没有魅惑
     Result = trigger_passive_skill(TargetPos0, when_is_target),
     TargetPos = case list_util:keyfind(target_after_charm, Result) of
-        undefined -> TargetPos0;
-        TargetAfterCharm -> TargetAfterCharm
-    end,
+                    undefined -> TargetPos0;
+                    TargetAfterCharm -> TargetAfterCharm
+                end,
 
     trigger_passive_skill(ActorPos, TargetPos, before_use_skill),
 
@@ -423,7 +423,7 @@ use_active_skill(ActorPos, TargetPos0, SkillId0, IsTriggered, MapArgs) ->
     SkillResult = lists:foldl(fun(E, R) ->
         EffectResult0 = combat_effect:process_skill_effect(ActorPos, TargetPos, E, by_active, IsTriggered, SkillId),
         merge_effect_result(R, EffectResult0)
-    end, [], EffectList1),
+                              end, [], EffectList1),
     combat_dict:clean_hallow_refine_dps(),
     combat_dict:clean_hp_to_all_average(),
 
@@ -467,10 +467,10 @@ use_active_skill(ActorPos, TargetPos0, SkillId0, IsTriggered, MapArgs) ->
                     trigger_passive_skill(ActorPos, TargetPos, after_use_hurt_skill, SkillId);
                 false -> pass
             end,
-            case lists:keymember(is_crit, 1, SkillResult) of 
+            case lists:keymember(is_crit, 1, SkillResult) of
                 true ->
                     trigger_passive_skill(ActorPos, TargetPos, after_crit, SkillId);
-                _ -> pass 
+                _ -> pass
             end,
             case has_effect_type(EffectBids, revive) orelse has_effect_type(EffectBids, add_hp) of
                 true ->
@@ -482,10 +482,10 @@ use_active_skill(ActorPos, TargetPos0, SkillId0, IsTriggered, MapArgs) ->
                     trigger_passive_skill(ActorPos, TargetPos, after_use_cure_skill);
                 false -> pass
             end,
-            case combat_dict:pop_get_speed_pos_list() of 
-                GetSpeedPos = [SpeedPos | _] -> 
+            case combat_dict:pop_get_speed_pos_list() of
+                GetSpeedPos = [SpeedPos | _] ->
                     [combat_util:trigger_passive_skill(AllyPos, AllyPos, when_ally_get_speed) || AllyPos <- combat_target:all_alive_ally(SpeedPos), [AllyPos] =/= GetSpeedPos];
-                _ -> skip 
+                _ -> skip
             end,
             trigger_passive_skill(ActorPos, ActorPos, after_use_active_skill);
         is_triggered ->
@@ -498,10 +498,10 @@ use_active_skill(ActorPos, TargetPos0, SkillId0, IsTriggered, MapArgs) ->
         _ ->
             pass
     end,
-    case lists:keyfind(be_hurt, 1, SkillResult) of 
+    case lists:keyfind(be_hurt, 1, SkillResult) of
         {be_hurt, BeHurtList} ->
             [combat_util:trigger_passive_skill(Pos2, ActorPos, after_be_hurt) || Pos2 <- BeHurtList];
-        _ -> pass 
+        _ -> pass
     end,
     [trigger_passive_skill(Pos, Pos, after_play_all) || Pos <- combat_dict:all(), not is_dead(Pos)],
 
@@ -636,7 +636,7 @@ trigger_passive_skill_after2(_APos, _TPos, [], _, _SkillId) -> pass;
 
 trigger_passive_skill_after2(APos, TPos, [{be_hurt, PosBeHurted} | T], IsTrigger, SkillId) ->
     [begin
-        %% 反击BUFF
+    %% 反击BUFF
          case IsTrigger of
              is_triggered -> ok;
              _ ->
@@ -685,7 +685,7 @@ trigger_passive_skill_after2(APos, TPos, [{is_dead, DeadList} | T], IsTriggered,
         false ->
             pass
     end,
-    case DeadList of 
+    case DeadList of
         [{DeadPos, _} | _] ->
             OtherAlly2 = combat_target:other_ally(DeadPos),
             %% 队友被杀死时触发
@@ -734,7 +734,7 @@ special_cond_revive(DeadList) ->
 do_special_cond_revive([]) ->
     ok;
 do_special_cond_revive([{Pos, Group, _Atk} | T]) ->
-    case get_max_hp_to_revive(Group, Pos) of 
+    case get_max_hp_to_revive(Group, Pos) of
         true ->
             do_special_cond_revive(T);
         _ ->
@@ -750,7 +750,7 @@ do_get_max_hp_to_revive([], _Pos) ->
     false;
 do_get_max_hp_to_revive([{DoPos, _} | T], Pos) ->
     trigger_passive_skill(DoPos, Pos, when_ally_be_dead),
-    case is_dead(Pos) of 
+    case is_dead(Pos) of
         false -> true;
         _ -> do_get_max_hp_to_revive(T, Pos)
     end.
@@ -811,9 +811,9 @@ trigger_passive_skill(#fight_object{hp = Hp}, _Target, Condition, _Param, _ArgMa
 trigger_passive_skill(FO = #fight_object{pos = Actor, passive_skills = PSkills0, round = Round}, Target, Condition, Param, ArgMaps) ->
     PSkills0_1 = case combat_buff:has_forgotten(FO) orelse combat_buff:has_forgotten1(FO) orelse combat_buff:has_forgotten2(FO) of
 %%                  _ when Condition == after_all_ally_kill_enemy -> PSkills0;
-                  true -> skill_lib:get_eqm_passive_skill(PSkills0);
-                  false -> PSkills0
-              end,
+                     true -> skill_lib:get_eqm_passive_skill(PSkills0);
+                     false -> PSkills0
+                 end,
     PSkills0_2 = combat_dict:get_passive_skills(Actor),
     PSkills0_3 = [skill_data:get_skill(SId) || SId <- combat_buff:passive_skill_id(FO), is_integer(SId)],
     PSkills = select_passive_skill(PSkills0_1 ++ PSkills0_2 ++ PSkills0_3, ArgMaps),
@@ -824,7 +824,7 @@ trigger_passive_skill(FO = #fight_object{pos = Actor, passive_skills = PSkills0,
     %% ?COMBAT_INFO("====~w", [PSkills0_3]),
     ?COMBAT_INFO("trigger_passive_skill ~w==~w ~w ==~w ==> ~w == ~w", [Actor, Condition, Param, PSkillIds, PSkillIds1, ArgMaps]),
     Result = lists:flatten([use_passive_skill(Actor, Target, SBid) || SBid <- PSkillIds2]),
-    case lists:keyfind(is_dead, 1, Result) of 
+    case lists:keyfind(is_dead, 1, Result) of
         {is_dead, DeadList} ->
             special_cond_revive(DeadList),
             [combat_util:trigger_passive_skill(D, util:if_true(K>30, D, K), when_dead, Param) || {D, K} <- DeadList],
@@ -836,12 +836,12 @@ trigger_passive_skill(FO = #fight_object{pos = Actor, passive_skills = PSkills0,
                       _ -> skip
                   end
               end || OPos <- combat_target:other(DPos)] || {DPos, _} <- DeadList];
-        _ -> skip 
+        _ -> skip
     end,
-    case lists:keyfind(be_hurt, 1, Result) of 
+    case lists:keyfind(be_hurt, 1, Result) of
         {be_hurt, BeHurtList} ->
-         [combat_util:trigger_passive_skill(Pos2, Actor, after_be_hurt) || Pos2 <- BeHurtList];
-        _ -> pass 
+            [combat_util:trigger_passive_skill(Pos2, Actor, after_be_hurt) || Pos2 <- BeHurtList];
+        _ -> pass
     end,
     case Result of
         [] -> pass;
@@ -862,7 +862,7 @@ is_trigger_use_skill_when_dead(#fight_object{passive_skills = PSkills}) ->
 
 use_passive_skill(ActorPos, TargetPos, SkillId) ->
     case not is_dead(ActorPos) andalso not is_dead(TargetPos) andalso is_revive_skill(SkillId) of
-        true -> 
+        true ->
             ?COMBAT_INFO("revive actor==~w, skill_id=~w", [ActorPos, SkillId]),
             [];
         _ ->
@@ -877,17 +877,17 @@ use_passive_skill(ActorPos, TargetPos, SkillId) ->
 
             EffectList1 = lists:flatten(lists:duplicate(Count, EffectList0)),
             %% 每个效果的目标单独算
-            [combat_effect:process_skill_effect(ActorPos, TargetPos, Effect, by_passive, is_triggered, SkillId) || Effect <- EffectList1] 
+            [combat_effect:process_skill_effect(ActorPos, TargetPos, Effect, by_passive, is_triggered, SkillId) || Effect <- EffectList1]
     end.
 
 a_fight_object_p() ->
     SpriteObjP =
-    case combat_dict:object(?A_GROUP_SPRITE_POS) of
-        SpO = #fight_object{} ->
-            [to_fight_object_p(SpO, ?COMBAT_GROUP_A)];
-        _ -> []
-    end,
-    case combat_dict:object(?A_GROUP_HALLOWS_POS) of 
+        case combat_dict:object(?A_GROUP_SPRITE_POS) of
+            SpO = #fight_object{} ->
+                [to_fight_object_p(SpO, ?COMBAT_GROUP_A)];
+            _ -> []
+        end,
+    case combat_dict:object(?A_GROUP_HALLOWS_POS) of
         O1 = #fight_object{} ->
             SpriteObjP ++ [to_fight_object_p(O, ?COMBAT_GROUP_A) || O <- [O1 | a_objects()]];
         _ ->
@@ -901,7 +901,7 @@ b_fight_object_p() ->
                 [to_fight_object_p(SpO, ?COMBAT_GROUP_B)];
             _ -> []
         end,
-    case combat_dict:object(?B_GROUP_HALLOWS_POS) of 
+    case combat_dict:object(?B_GROUP_HALLOWS_POS) of
         O1 = #fight_object{} ->
             SpriteObjP ++ [to_fight_object_p(O, ?COMBAT_GROUP_B) || O <- [O1 | b_objects()]];
         _ ->
@@ -994,15 +994,15 @@ is_offline(Rid, #combat{combat_roles = CombatRoles}) ->
 is_offline(#combat_role{is_offline = IsOffline}) -> IsOffline.
 
 fetch_skill(F, SkillId, Type = active_skill) ->
-    case do_fetch_skill(F, SkillId, Type) of 
+    case do_fetch_skill(F, SkillId, Type) of
         S = #skill_data{is_normal_skill = ?true} ->
-            case combat_buff:normal_skill_id(F) of 
+            case combat_buff:normal_skill_id(F) of
                 0 -> S;
                 NewSkillId -> skill_data:get_skill(NewSkillId)
             end;
-        false -> 
+        false ->
             skill_data:get_skill(SkillId);
-        S -> S 
+        S -> S
     end;
 fetch_skill(F, SkillId, Type) ->
     do_fetch_skill(F, SkillId, Type).
@@ -1014,13 +1014,13 @@ do_fetch_skill(_F, SkillId, _) when SkillId >= 900650 andalso SkillId =< 900700 
 do_fetch_skill(#fight_object{active_skills = ActiveSkills}, SkillId, active_skill) ->
     lists:keyfind(SkillId, #skill_data.bid, ActiveSkills);
 do_fetch_skill(#fight_object{pos = Pos, passive_skills = PassiveSkills}, SkillId, passive_skill) ->
-    case lists:keyfind(SkillId, #skill_data.bid, PassiveSkills) of 
-        false -> 
-            case lists:keyfind(SkillId, #skill_data.bid, combat_dict:get_passive_skills(Pos)) of 
+    case lists:keyfind(SkillId, #skill_data.bid, PassiveSkills) of
+        false ->
+            case lists:keyfind(SkillId, #skill_data.bid, combat_dict:get_passive_skills(Pos)) of
                 false -> skill_data:get_skill(SkillId);
-                S -> S 
+                S -> S
             end;
-        S -> S 
+        S -> S
     end.
 
 random_one_active_skill(#fight_object{active_skills = Skills}) ->
@@ -1043,7 +1043,7 @@ add_balance_attr(#combat{type = CombatType, combat_roles = CombatRoles}) ->
                         FO = combat_dict:object(Pos),
                         NewBaseAttr = attr_calc:apply_attr_in_combat(FO#fight_object.base_attr, Attr),
                         combat_dict:save_object(FO#fight_object{base_attr = NewBaseAttr})
-                    end,
+                          end,
                     lists:map(Fun, combat_dict:all()),
                     %% Msg = combat_type_data:get_balance_msg({Type, ActionCount}),
                     %% [combat:pack_send(CombatType, ConnPid, 12741, {Msg}) || #combat_role{conn_pid = ConnPid, watching = ?true} <- CombatRoles],
@@ -1075,14 +1075,14 @@ sys_objects() ->
     sys_objects(?COMBAT_GROUP_A) ++ sys_objects(?COMBAT_GROUP_B).
 
 sys_objects(?COMBAT_GROUP_A) ->
-    case combat_dict:object(?A_GROUP_SYS_POS) of 
+    case combat_dict:object(?A_GROUP_SYS_POS) of
         none -> [];
-        O -> [O] 
+        O -> [O]
     end;
 sys_objects(?COMBAT_GROUP_B) ->
-    case combat_dict:object(?B_GROUP_SYS_POS) of 
+    case combat_dict:object(?B_GROUP_SYS_POS) of
         none -> [];
-        O -> [O] 
+        O -> [O]
     end.
 
 init_a_pos(Combat, ObjectList) ->
@@ -1091,7 +1091,7 @@ init_a_pos(Combat, ObjectList) ->
     [init_a_pos_(Combat, O) || O <- ObjectList].
 
 init_a_pos_(Combat, Object = #fight_object{object_type = ?FIGHT_TYPE_HALLOWS, object_bid = ObjectBid}) ->
-    NewO = init_object(Combat, ?COMBAT_GROUP_A, Object), 
+    NewO = init_object(Combat, ?COMBAT_GROUP_A, Object),
     combat_dict:save_object(NewO#fight_object{pos = ?A_GROUP_HALLOWS_POS}),
     combat_dict:set_group_bid_pos(?COMBAT_GROUP_A, ObjectBid, ?A_GROUP_HALLOWS_POS),
     ?A_GROUP_HALLOWS_POS;
@@ -1104,7 +1104,7 @@ init_a_pos_(Combat, Object = #fight_object{object_type = ?FIGHT_TYPE_SYS}) ->
     combat_dict:save_object(NewO#fight_object{pos = ?A_GROUP_SYS_POS}),
     ?A_GROUP_SYS_POS;
 init_a_pos_(Combat, Object = #fight_object{pos = Pos, object_bid = ObjectBid}) ->
-    NewO = init_object(Combat, ?COMBAT_GROUP_A, Object), 
+    NewO = init_object(Combat, ?COMBAT_GROUP_A, Object),
     combat_dict:save_object(NewO),
     combat_dict:set_group_bid_pos(?COMBAT_GROUP_A, ObjectBid, Pos),
     Pos.
@@ -1179,7 +1179,7 @@ do_calc_halo([], _CampList) ->
 do_calc_halo([{CampType, Num} | T], CampList) ->
     case length([1 || Type <- CampList, Type =:= CampType]) =:= Num of
         true -> do_calc_halo(T, CampList);
-        _ -> false 
+        _ -> false
     end.
 
 %% 初始化战斗对象
@@ -1200,7 +1200,7 @@ init_object(#combat{type = CombatType}, Group, Object =#fight_object{object_type
 %% 处理被动技能的适用场合
 process_passive_skill_for(CombatType, O = #fight_object{pos = 1, passive_skills = PassiveSkills}) ->
     Filter = fun(#skill_data{fit_combat_type = FitCombat}) ->
-            lists:member(FitCombat, leader_skill_can_used(CombatType))
+        lists:member(FitCombat, leader_skill_can_used(CombatType))
              end,
     NewPassiveSkills = lists:filter(Filter, PassiveSkills),
     O#fight_object{passive_skills = NewPassiveSkills};
@@ -1210,14 +1210,14 @@ process_passive_skill_for(_CombatType, O) -> O.
 calc_formation_attr(Group, Object) ->
     CampAttr = get_camp_halo_attr(combat_dict:get_group_halo(Group), []),
     combat_lib:add_base_attr(Object, CampAttr).
-get_camp_halo_attr(0, AttrL) -> 
+get_camp_halo_attr(0, AttrL) ->
     AttrL;
 get_camp_halo_attr(N, AttrL) ->
-    CampAttr = 
-    case N rem 100 of 
-        0 -> [];
-        CampId -> maps:get(attrs, combat_halo_data:get_camp_halo(CampId)) 
-    end,
+    CampAttr =
+        case N rem 100 of
+            0 -> [];
+            CampId -> maps:get(attrs, combat_halo_data:get_camp_halo(CampId))
+        end,
     NewAttrL = CampAttr ++ AttrL,
     get_camp_halo_attr(N div 100, NewAttrL).
 
@@ -1250,7 +1250,7 @@ sort_order(Objects) ->
     Fun =
         fun(#fight_object{fight_attr = AAttr, pos = APos, power = APower, rand_speed = ARandSpeed},
             #fight_object{fight_attr = BAttr, pos = BPos, power = BPower, rand_speed = BRandSpeed}) ->
-                {AAttr#attr.speed + ARandSpeed, APower, -APos} > {BAttr#attr.speed + BRandSpeed, BPower, -BPos}
+            {AAttr#attr.speed + ARandSpeed, APower, -APos} > {BAttr#attr.speed + BRandSpeed, BPower, -BPos}
         end,
     lists:sort(Fun, Objects).
 
@@ -1266,44 +1266,9 @@ check_skill_target(APos, TPos, SkillId) ->
             case check_action_state(AObject, TPos, TPos) of
                 {true, NewTPos, NewSkillId} -> {true, NewTPos, NewSkillId};
                 true -> {true, TPos, SkillId};
-                _  ->
-                    case is_ignore_buff(AObject, SkillId) of
-                        true ->
-                            {true, TPos, SkillId};
-                        false ->
-                            false
-                    end;
-                _ ->
-                    false
+                _ -> false
             end
     end.
-
-is_ignore_buff(#fight_object{} = AObject, SkillId) ->
-    case skill_data:get_skill(SkillId) of
-        #skill_data{trigger_param = TriggerParam} ->
-            TPL = [ignore_forgotten1, ignore_forgotten2, ignore_forgotten3, ignore_forbidden_revive],
-            case lists:member(TriggerParam, TPL) of
-                true ->
-                    ignore_special_buffs(AObject, TriggerParam);
-                false ->
-                    false
-            end;
-        _ ->
-            false
-    end.
-
-ignore_special_buffs(#fight_object{} = AObject, ignore_forgotten) ->
-    combat_buff:has_forgotten(AObject);
-ignore_special_buffs(#fight_object{} = AObject, ignore_forgotten1) ->
-    combat_buff:has_forgotten1(AObject);
-ignore_special_buffs(#fight_object{} = AObject, ignore_forgotten2) ->
-    combat_buff:has_forgotten2(AObject);
-ignore_special_buffs(#fight_object{} = AObject, ignore_forgotten3) ->
-    combat_buff:has_forgotten3(AObject);
-ignore_special_buffs(AObject, ignore_forbidden_revive) ->
-    combat_buff:has_forbidden_revive(AObject);
-ignore_special_buffs(_AObject, _) ->
-    false.
 
 %% @doc 记录状态，判断是否需要重新选择技能
 -spec check_select_new_skill(#fight_object{}) -> tuple().
@@ -1336,19 +1301,19 @@ check_action_state(AObject = #fight_object{buff_list = Buffs}, TPos, [confusion|
     case lists:keyfind(confusion, #combat_buff.buff_result_type, Buffs) of
         #combat_buff{buff_result = BuffResult} ->
             RealPos =
-            case lists:keyfind(hurt_target, 1, BuffResult) of 
-                {hurt_target, 1} ->
-                    util:rand_list(combat_target:other_ally(pos(AObject)));
-                _ -> 
-                    combat_target:random_all_expect(pos(AObject))
-            end,
+                case lists:keyfind(hurt_target, 1, BuffResult) of
+                    {hurt_target, 1} ->
+                        util:rand_list(combat_target:other_ally(pos(AObject)));
+                    _ ->
+                        combat_target:random_all_expect(pos(AObject))
+                end,
             %% 混乱随机打某个人 包括敌方和友方
             ?COMBAT_INFO("has confusion ~w realtarget ~w ~n", [AObject#fight_object.pos, RealPos]),
-            case RealPos of 
+            case RealPos of
                 undefined ->
                     {false, continue};
                 _->
-                    {true, RealPos, normal_skill_id(AObject)} 
+                    {true, RealPos, normal_skill_id(AObject)}
             end;
         false ->
             check_action_state(AObject, TPos, T, FocusTarget)
@@ -1382,7 +1347,7 @@ select_passive_skill(PSkills, ArgMaps) ->
 
 passive_skills_by_condition(_Actor, PSkills, when_hp_less_than_by_ally_hurt, Param) ->
     [Bid || #skill_data{bid = Bid, trigger_condition = when_hp_less_than_by_ally_hurt, trigger_param = TriggerP} <- PSkills,
-         Param < TriggerP];
+        Param < TriggerP];
 passive_skills_by_condition(Actor, PSkills, limit_pos_all_dead, _Param) ->
     Fun = fun(#skill_data{bid = Bid, trigger_condition = Condition, trigger_param = TriggerP}, Acc) ->
         case Condition == limit_pos_all_dead of
@@ -1410,7 +1375,7 @@ passive_skills_by_condition(Actor, PSkills, limit_pos_all_dead, _Param) ->
             _ ->
                 Acc
         end
-    end,
+          end,
     lists:foldl(Fun, [], PSkills);
 passive_skills_by_condition(Actor, PSkills, limit_pos_any_alive, _Param) ->
     Fun = fun(#skill_data{bid = Bid, trigger_condition = Condition, trigger_param = TriggerP}, Acc) ->
@@ -1454,15 +1419,15 @@ targger_param(normal_skill, SkillId) when is_integer(SkillId) ->
 targger_param(physical, SkillId) when is_integer(SkillId) ->
     #skill_data{effect_list = EffList} = skill_data:get_skill(SkillId),
     Check = fun(EffectId) ->
-            #effect_data{hurt_type = HurtType} = skill_data:get_effect(EffectId),
-            HurtType =:= physical
+        #effect_data{hurt_type = HurtType} = skill_data:get_effect(EffectId),
+        HurtType =:= physical
             end,
     lists:any(Check, EffList);
 targger_param(spells, SkillId) when is_integer(SkillId) ->
     #skill_data{effect_list = EffList} = skill_data:get_skill(SkillId),
     Check = fun(EffectId) ->
-            #effect_data{hurt_type = HurtType} = skill_data:get_effect(EffectId),
-            HurtType =:= spells
+        #effect_data{hurt_type = HurtType} = skill_data:get_effect(EffectId),
+        HurtType =:= spells
             end,
     lists:any(Check, EffList);
 targger_param({not_skillgroups, SkillIds}, SkillId) ->
@@ -1474,7 +1439,7 @@ targger_param(_, _) -> true.
 filter_when_cd_limit(Actor, Round, SkillIds) ->
     Filter = fun(SkillId) ->
         skill_cd_limit(Actor, SkillId, Round) =:= false andalso round_skill_cd_limit(Actor, SkillId) =:= false
-    end,
+             end,
     lists:filter(Filter, SkillIds).
 
 %%%%%%%%%................ skill
@@ -1491,7 +1456,7 @@ skill_cd_limit(Pos, SkillId, CurrentR) ->
 
 %% 技能回合限制
 round_skill_cd_limit(Pos, SkillId) ->
-    case skill_data:get_skill(SkillId) of 
+    case skill_data:get_skill(SkillId) of
         #skill_data{trigger_param = L} when is_list(L) ->
             case lists:keyfind(round_limit, 1, L) of
                 {round_limit, Cd} ->
@@ -1508,8 +1473,8 @@ round_skill_cd_limit(Pos, SkillId) ->
             check_wave_skill_cd_limit(Pos, SkillId, Cd);
         #skill_data{trigger_param = {round_limit, Cd}} ->
             combat_dict:round_use_skill_count(Pos, SkillId) >= Cd;
-        _ -> 
-            false 
+        _ ->
+            false
     end.
 check_wave_skill_cd_limit(Pos, SkillId, L) when is_list(L) ->
     case lists:keyfind(wave_limit, 1, L) of
@@ -1533,9 +1498,9 @@ save_skill_cd(Pos, SkillId, CurrentRound, Cd) ->
 %% 改变技能cd，all表示所有技能但不包括普通攻击，
 change_skill_cd(#fight_object{round = Round, pos = Pos, active_skills = Skills}, all, Cd) ->
     Change = fun(#skill_data{is_normal_skill = ?false, bid = SkillId}) ->
-                        EndRound = combat_dict:skill_cd(Pos, SkillId),
-                        combat_dict:save_skill_cd(Pos, SkillId, max(0, max(Round, EndRound) + Cd));
-                (_) -> ok
+        EndRound = combat_dict:skill_cd(Pos, SkillId),
+        combat_dict:save_skill_cd(Pos, SkillId, max(0, max(Round, EndRound) + Cd));
+        (_) -> ok
              end,
     [Change(S) || S <- Skills];
 change_skill_cd(#fight_object{round = Round, pos = Pos, active_skills = Skills}, SkillGroupId, Cd) ->
@@ -1560,7 +1525,7 @@ skill_id_of_group(#fight_object{active_skills = Skills}, SkillGroupId) ->
 
 
 normal_skill_id(FO = #fight_object{object_type = ObjectType, object_bid = Bid, active_skills = ActiveSkills}) ->
-    case combat_buff:normal_skill_id(FO) of 
+    case combat_buff:normal_skill_id(FO) of
         0 ->
             case lists:keyfind(1, #skill_data.is_normal_skill, ActiveSkills) of
                 false ->
@@ -1570,7 +1535,7 @@ normal_skill_id(FO = #fight_object{object_type = ObjectType, object_bid = Bid, a
                     SkillId
             end;
         SkillId ->
-            SkillId 
+            SkillId
     end.
 
 has_passive_skill(Pos, SkillGroups) when is_list(SkillGroups) ->
@@ -1588,16 +1553,16 @@ has_passive_skill(Pos, SkillGroup) ->
 
 skill_cd_changed_notify(_Actor) ->
     ok.
-    %% #fight_object{owner_id = {OwnerId, OwnerSrvId}, round = Round, active_skills = Skills, master_pid = Pid}
-    %%     = combat_dict:object(Actor),
-    %% case need_enter_combat(combat_dict:combat_type()) of
-    %%     true when is_pid(Pid) ->
-    %%         SkillPs = lists:filtermap(fun(SD) -> to_skill_p(Actor, SD) end, Skills),
-    %%         Notify = {Actor, OwnerId, OwnerSrvId, Round, SkillPs},
-    %%         Bin = proto_lib:pack(20007, Notify),
-    %%         role:proxy_send(Pid, Bin);
-    %%     _ -> pass
-    %% end.
+%% #fight_object{owner_id = {OwnerId, OwnerSrvId}, round = Round, active_skills = Skills, master_pid = Pid}
+%%     = combat_dict:object(Actor),
+%% case need_enter_combat(combat_dict:combat_type()) of
+%%     true when is_pid(Pid) ->
+%%         SkillPs = lists:filtermap(fun(SD) -> to_skill_p(Actor, SD) end, Skills),
+%%         Notify = {Actor, OwnerId, OwnerSrvId, Round, SkillPs},
+%%         Bin = proto_lib:pack(20007, Notify),
+%%         role:proxy_send(Pid, Bin);
+%%     _ -> pass
+%% end.
 
 to_skill_p(Pos, #skill_data{bid = Bid}) ->
     case combat_dict:combat_type() of
@@ -1615,10 +1580,10 @@ to_skill_p(_Pos, _) -> false.
 
 calc_sprite_cd() ->
     ASpriteObjP = case combat_dict:object(?A_GROUP_SPRITE_POS) of
-          ASpO = #fight_object{} ->
-              calc_sprite_cd(ASpO);
-          _ -> []
-      end,
+                      ASpO = #fight_object{} ->
+                          calc_sprite_cd(ASpO);
+                      _ -> []
+                  end,
     case combat_dict:object(?B_GROUP_SPRITE_POS) of
         BSpO = #fight_object{} ->
             ASpriteObjP ++ calc_sprite_cd(BSpO);
@@ -1736,20 +1701,20 @@ passive_skill_gen_attr(#fight_object{passive_skills = PassiveSkills, pos = Pos, 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%  fight_object 属性 %%%%%%%%%%%%%%%%%%%%%%%
 skill_order_ids(#fight_object{skill_order = SkillIds, buff_list = Buffs, active_skills = ActiveSkills}) ->
-    case lists:keyfind(change_look, #combat_buff.buff_result_type, Buffs) of 
+    case lists:keyfind(change_look, #combat_buff.buff_result_type, Buffs) of
         #combat_buff{buff_result = BuffResult} ->
-            case lists:keyfind(skill_order, 1, BuffResult) of 
+            case lists:keyfind(skill_order, 1, BuffResult) of
                 {skill_order, {GroupIds, SkillMapList}} ->
-                    [begin 
+                    [begin
                          #skill_data{bid = SkillId} = lists:keyfind(GroupId, #skill_data.group, ActiveSkills),
                          ?COMBAT_INFO("skill_order_ids ~w ==> ~w ==> ~w", [GroupId, SkillId, SkillMapList]),
                          list_util:keyfind(SkillId, SkillMapList, SkillId)
                      end || GroupId <- GroupIds];
                 _ ->
-                    SkillIds 
+                    SkillIds
             end;
         _ ->
-            SkillIds 
+            SkillIds
     end.
 
 next_skill_order_ids(#fight_object{object_type = ?FIGHT_TYPE_SPRITE, skill_order = []}) ->
@@ -1848,7 +1813,7 @@ process_object_when_next_wave(CombatType) ->
         },
         reduce_skill_cd(Pos),
         combat_dict:save_object(FO1)
-    end,
+            end,
     lists:map(Clean, AllA).
 
 %% 所有技能减少一回合
@@ -1865,11 +1830,11 @@ save_passive_effect(ActorPos, PassiveEffectIds) ->
 init_bless_ally_pos() ->
     AllObjects = [combat_dict:object(Pos) || Pos <- combat_dict:all()],
     BlessAllyPos = lists:filtermap(fun(#fight_object{pos = TempPos, passive_skills = PassiveSkills}) ->
-                        case lists:any(fun(Skill) -> skill_lib:has_bless_effect(Skill) end, PassiveSkills) of
-                            true -> {true, TempPos};
-                            false -> false
-                        end
-    end, AllObjects),
+        case lists:any(fun(Skill) -> skill_lib:has_bless_effect(Skill) end, PassiveSkills) of
+            true -> {true, TempPos};
+            false -> false
+        end
+                                   end, AllObjects),
     combat_dict:save_bless_ally_pos(BlessAllyPos).
 
 can_quit_combat(#combat{type = ?COMBAT_TYPE_PK}) ->
@@ -1882,3 +1847,38 @@ can_quit_combat(#combat{type = ?COMBAT_TYPE_DIAL_DUN_HEAVEN}) ->
     true;
 can_quit_combat(_Combat) ->
     {false, ?T("当前战斗不能直接退出")}.
+
+is_ignore_buff_param(Param) ->
+    %% 忽略控制buff都以 ignore_ 开头
+        atom_to_list(Param) -- "ignore_" =/= atom_to_list(Param).
+
+
+make_ignore_buff(IgnoreParam, APos, SkillId) ->
+    #combat_buff{
+        id = combat_buff:gen_buff_id(),
+        actor = APos,
+        target = APos,
+        round = 1,
+        buff_type = IgnoreParam,
+        group = IgnoreParam,  %% 可以让 group=buff_type
+        from_skill = SkillId,
+        source = skill,
+        value = 0,
+        expire_type = round_end  %% 自动回合结束时移除
+    }.
+
+-spec apply_ignore_buffs_from_skill(pos(), integer()) -> ok.
+apply_ignore_buffs_from_skill(APos, SkillId) ->
+    case combat_dict:get_skill_data(SkillId) of
+        #skill_data{trigger_param = Params} when is_list(Params) ->
+            lists:foreach(
+                fun(Param) when is_atom(Param) andalso is_ignore_buff_param(Param) ->
+                    Buff = make_ignore_buff(Param, APos, SkillId),
+                    combat_buff:add_buff(APos, APos, Buff);
+                    (_) -> ok
+                end,
+                Params
+            ),
+            ok;
+        _ -> ok
+    end.

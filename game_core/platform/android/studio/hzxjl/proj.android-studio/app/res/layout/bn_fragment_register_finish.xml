@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="350dp"
+    android:layout_height="wrap_content"
+    android:padding="12dp"
+    android:id="@+id/bn_rl_content"
+    android:background="@drawable/yh_activity_container"
+    >
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="账号："
+        android:textSize="16sp"
+        android:id="@+id/bn_tv_username"
+        android:textColor="@color/yh_light_black"
+        />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="密码："
+        android:textSize="16sp"
+        android:id="@+id/bn_tv_password"
+        android:layout_below="@+id/bn_tv_username"
+        android:layout_marginTop="16dp"
+        android:textColor="@color/yh_light_black"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        android:textColor="@color/yh_blue"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@+id/bn_tv_password"
+        android:layout_marginTop="16dp"
+        android:text="注册成功"
+        android:id="@+id/bn_tv_hint_one"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        android:textColor="@color/yh_blue"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@+id/bn_tv_hint_one"
+        android:layout_marginTop="4dp"
+        android:id="@+id/bn_tv_hint_two"
+        />
+
+    <Button
+        android:gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:background="@drawable/yh_blue_selete_90"
+        android:layout_marginTop="8dp"
+        android:text="进入游戏"
+        android:textSize="18sp"
+        android:textColor="@color/yh_white"
+        android:id="@+id/yh_btn_sure"
+        android:layout_below="@+id/bn_tv_hint_two"
+        />
+
+</RelativeLayout>

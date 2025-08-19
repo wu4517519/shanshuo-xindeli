@@ -1,0 +1,66 @@
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion PROP_COMPILE_SDK_VERSION.toInteger()
+    buildToolsVersion PROP_BUILD_TOOLS_VERSION
+
+    defaultConfig {
+        applicationId PRO_APPLICATION_ID
+        minSdkVersion PROP_MIN_SDK_VERSION
+        targetSdkVersion PROP_TARGET_SDK_VERSION
+        multiDexEnabled true
+    }
+
+    sourceSets.main {
+        java.srcDir "src"
+        res.srcDir "res"
+        jniLibs.srcDir "libs"
+        manifest.srcFile "AndroidManifest.xml"
+        assets.srcDir "assets"
+    }
+
+    signingConfigs {
+
+       release {
+            if (project.hasProperty("RELEASE_STORE_FILE")) {
+                storeFile file(RELEASE_STORE_FILE)
+                storePassword RELEASE_STORE_PASSWORD
+                keyAlias RELEASE_KEY_ALIAS
+                keyPassword RELEASE_KEY_PASSWORD
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (project.hasProperty("RELEASE_STORE_FILE")) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+    repositories {
+    flatDir {
+        dirs 'libs'   // aar目录
+        }
+    } 
+}
+
+dependencies {
+    compile fileTree(dir: 'libs', include: ['*.jar'])
+//<<<<<<< HEAD
+//    api(name:'eyoukrsdklib-4.4.0',ext:'aar')
+//    api(name:'facebooklib-4.33.0',ext:'aar')
+//    api(name:'googlem-2.0.2',ext:'aar')
+//    api(name:'pushlib-2.4.5',ext:'aar')
+//=======
+//    api(name:'sdklibrary',ext:'aar')
+//>>>>>>> 修改出包方式
+    api project(':game_core')
+    api project(':libcocos2dx')
+    implementation 'com.android.support:support-v4:28.0.0'
+    // implementation 'com.android.support:multidex:1.0.1'
+}
+
+//apply plugin:'com.google.gms.google-services'
